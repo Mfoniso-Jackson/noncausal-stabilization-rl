@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,different
+companion_05_vs_companion_095,0.081452,0.050076,53.30788,0.0,0.0,20.148355,True
+companion_05_vs_companion_000,0.081452,0.097835,-21.510172,0.0,0.0,-8.130041,True
+own_effect_manipulation_check,0.081452,0.003702,70.569368,0.0,,26.672623,
