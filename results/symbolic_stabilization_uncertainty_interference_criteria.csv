@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,significant
+N2_vs_N1_at_noise06,0.020043,0.039282,16.372022,0.0,0.0,6.188023,True
+difference_in_differences,0.019239,0.059815,-26.848153,0.0,0.0,,True
+own_effect_manipulation_check,0.020043,0.002488,19.797792,0.0,,7.48283,
