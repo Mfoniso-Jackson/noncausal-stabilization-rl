@@ -1,0 +1,5 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+own_effect_symbol_0,0.050076,0.003525,49.702568,0.0,0.0,18.785729,True
+own_effect_symbol_1,0.04982,0.003147,43.339115,0.0,0.0,16.380588,True
+two_symbol_vs_single_symbol,0.050076,0.109891,-62.939958,0.0,0.0,-23.788973,True
+symmetry_check_symbol0_vs_symbol1,0.050076,0.04982,0.336999,0.738631,0.738631,0.127373,False
