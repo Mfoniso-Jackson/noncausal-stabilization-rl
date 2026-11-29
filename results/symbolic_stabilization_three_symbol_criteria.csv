@@ -1,0 +1,9 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+own_effect_symbol_0,0.030122,0.002614,41.635092,0.0,0.0,15.736496,True
+own_effect_symbol_1,0.029628,0.002963,39.668326,0.0,0.0,14.993134,True
+own_effect_symbol_2,0.028401,0.003513,34.234949,0.0,0.0,12.939527,True
+three_symbol_vs_two_symbol,0.030122,0.050076,-30.29352,0.0,0.0,-11.449809,True
+three_symbol_vs_single_symbol,0.030122,0.109891,-76.065709,0.0,0.0,-28.750032,True
+symmetry_check_symbol0_vs_symbol1,0.030122,0.029628,0.719499,0.477797,0.477797,0.271943,False
+symmetry_check_symbol0_vs_symbol2,0.030122,0.028401,2.362928,0.025311,0.075933,0.893098,False
+symmetry_check_symbol1_vs_symbol2,0.029628,0.028401,2.017421,0.053329,0.106658,0.762509,False
