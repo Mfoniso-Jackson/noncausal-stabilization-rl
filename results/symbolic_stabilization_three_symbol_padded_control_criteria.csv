@@ -1,0 +1,5 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,different
+padded_vs_true_N3,0.044363,0.030122,17.430155,0.0,0.0,6.587949,True
+padded_vs_true_N2,0.044363,0.050076,-8.324636,0.0,0.0,-3.146399,True
+padded_vs_single_symbol_N1,0.044363,0.109891,-61.457756,0.0,0.0,-23.228766,True
+own_effect_manipulation_check,0.044363,0.002046,56.677495,0.0,,21.421971,
