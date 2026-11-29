@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+N1_own_effect (uncorrected continuity check),0.054787,0.022934,5.375857,1e-05,,2.031882,
+N2_own_effect,0.011065,0.005602,3.235461,0.003112,0.003112,1.222887,True
+interference_N2_vs_N1,0.011065,0.054787,12.462368,0.0,0.0,4.710327,True
