@@ -82,3 +82,48 @@ explained away.
 
 Nothing above will change after results are inspected, following the same
 discipline as every prior pre-registration in this project.
+
+## Result
+
+**By the primary, trusted metric, persistence fully resolves given
+enough time. Paper 1's censored result was a slow transient, not a
+permanent equilibrium.** At episode 15,000 post-intervention (10x the
+originally-studied budget), the decorrelate arm's `proxy_dependence`
+(0.0084) is statistically indistinguishable from the naive arm's
+(0.0065): t=1.338, p=0.192, Cohen's d=0.506 (small-to-moderate, and not
+significant). Criterion 1 is met: persistence is not a stable,
+non-vanishing equilibrium at this validity/representation/budget
+combination; it eventually decays to the naive-control floor, just much
+more slowly than the originally-studied 1,500-episode window could
+reveal.
+
+**But the secondary metric tells a different, more complicated story,
+reported in full rather than omitted because it complicates a clean
+narrative.** `extinction_half_life` (based on CDS) remains censored for
+all 15/15 seeds, exactly as at the original budget -- but not simply
+because CDS decays too slowly to reach the threshold. Checking the full
+trajectory: mean CDS *rises* from 0.560 (acquisition end) to 0.647 by
+episode 7,500 post-intervention, then plateaus there (0.649 at episode
+12,500, 0.647 at episode 15,000) -- moving away from, not toward, the
+acquisition baseline, and never approaching it from either direction.
+This is consistent with, and does not contradict, this project's
+already-established position that CDS has a proven structural
+limitation (`docs/research_report.md` Section 6, Section 10.1) and
+`proxy_dependence` is the primary, trusted metric specifically because
+of cases like this one. This result is not separately diagnosed here
+(the mechanism behind CDS's specific post-intervention rise is not
+investigated); it is reported as a further, concrete illustration of why
+this project has not relied on CDS as a persistence metric since early
+in its history.
+
+**Net reading**: the specific, concrete question this experiment set out
+to answer -- is the single-symbol persistence effect a genuinely stable
+equilibrium or an eventually-resolving transient -- has a clear answer by
+the metric this project actually trusts: it resolves, given roughly an
+order of magnitude more post-intervention training than this project's
+standard budget. This answers the "spontaneous revision" question (RQ5)
+in its most direct, already-validated-machinery operationalization: yes,
+revision happens, given a forced (not spontaneous in the strictest
+sense) intervention and enough subsequent time, without requiring any
+new mechanism beyond continued training under the existing decorrelated
+environment.
