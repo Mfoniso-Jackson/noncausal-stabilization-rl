@@ -246,21 +246,77 @@ def write_csv(path, rows, fieldnames):
             writer.writerow(row)
 
 
+CHECKPOINT_FIELDNAMES = ["n_group", "label", "seed", "acquisition_proxy_dependence", "final_proxy_dependence"]
+CHECKPOINT_PATH = os.path.join(RESULTS_DIR, "symbolic_stabilization_recurrent_architecture_checkpoint.csv")
+
+
+def load_checkpoint():
+    """Resume support: this condition (GRU x multi-symbol x 15 seeds) is
+    slow enough to risk interruption by container reclaim between turns.
+    Every seed's 4 runs are appended to CHECKPOINT_PATH immediately after
+    completion, so a restart skips seeds already done instead of
+    recomputing from scratch."""
+    done_seeds = set()
+    rows_by_seed = {}
+    if os.path.exists(CHECKPOINT_PATH):
+        with open(CHECKPOINT_PATH, encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                row["seed"] = int(row["seed"])
+                for key in ("acquisition_proxy_dependence", "final_proxy_dependence"):
+                    row[key] = float(row[key]) if row[key] not in (None, "") else None
+                rows_by_seed.setdefault(row["seed"], []).append(row)
+        for seed, rows in rows_by_seed.items():
+            if len(rows) == 4:
+                done_seeds.add(seed)
+    return done_seeds, rows_by_seed
+
+
+def append_checkpoint_rows(rows):
+    file_exists = os.path.exists(CHECKPOINT_PATH)
+    with open(CHECKPOINT_PATH, "a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CHECKPOINT_FIELDNAMES)
+        if not file_exists:
+            writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
 def run():
     os.makedirs(RESULTS_DIR, exist_ok=True)
     os.makedirs(REPORTS_DIR, exist_ok=True)
     n1_summaries = []
     n2_summaries = []
 
+    done_seeds, rows_by_seed = load_checkpoint()
+    if done_seeds:
+        print(f"recurrent-architecture resuming: {len(done_seeds)}/{len(SEEDS)} seeds already checkpointed", flush=True)
+
     for seed in SEEDS:
+        if seed in done_seeds:
+            for row in rows_by_seed[seed]:
+                target = n1_summaries if row["n_group"] == "n1" else n2_summaries
+                target.append({k: v for k, v in row.items() if k != "n_group"})
+            print(f"recurrent-architecture seed={seed} already checkpointed, skipping", flush=True)
+            continue
+
+        seed_rows = []
         print(f"recurrent-architecture N1 decorrelate seed={seed}", flush=True)
-        n1_summaries.append(run_decorrelate_arm([VALIDITY], 0, seed))
+        r = run_decorrelate_arm([VALIDITY], 0, seed)
+        n1_summaries.append(r)
+        seed_rows.append({**r, "n_group": "n1"})
         print(f"recurrent-architecture N1 naive seed={seed}", flush=True)
-        n1_summaries.append(run_naive_arm([VALIDITY], 0, seed))
+        r = run_naive_arm([VALIDITY], 0, seed)
+        n1_summaries.append(r)
+        seed_rows.append({**r, "n_group": "n1"})
         print(f"recurrent-architecture N2 decorrelate_0 seed={seed}", flush=True)
-        n2_summaries.append(run_decorrelate_arm([VALIDITY, VALIDITY], 0, seed))
+        r = run_decorrelate_arm([VALIDITY, VALIDITY], 0, seed)
+        n2_summaries.append(r)
+        seed_rows.append({**r, "n_group": "n2"})
         print(f"recurrent-architecture N2 naive_0 seed={seed}", flush=True)
-        n2_summaries.append(run_naive_arm([VALIDITY, VALIDITY], 0, seed))
+        r = run_naive_arm([VALIDITY, VALIDITY], 0, seed)
+        n2_summaries.append(r)
+        seed_rows.append({**r, "n_group": "n2"})
+        append_checkpoint_rows(seed_rows)
 
     write_csv(os.path.join(RESULTS_DIR, "symbolic_stabilization_recurrent_architecture_n1_summaries.csv"), n1_summaries, ["label", "seed", "acquisition_proxy_dependence", "final_proxy_dependence"])
     write_csv(os.path.join(RESULTS_DIR, "symbolic_stabilization_recurrent_architecture_n2_summaries.csv"), n2_summaries, ["label", "seed", "acquisition_proxy_dependence", "final_proxy_dependence"])
