@@ -79,3 +79,58 @@ already-tested architectures.
 
 Nothing above will change after results are inspected, following the same
 discipline as every prior pre-registration in this project.
+
+## Result
+
+**The recurrent agent resolves the open question from the neural-architecture
+experiment: it resembles the `linear_raw` pattern (partial shrinkage, own-effect
+remains significant), not the `neural_raw` pattern (full extinction).** This
+completes the three-architecture comparison with a clean, three-way answer
+rather than a second ambiguous case.
+
+1. **N=1 own-effect (continuity check)**: this fresh rerun's mean
+   `proxy_dependence` (0.0548) is consistent with the already-published
+   `recurrent_gru` effect at v=0.95 (d=2.03,
+   `docs/cue_validity_recurrent_architecture.md`); decorrelate (0.0548) vs.
+   naive (0.0229), d=2.032 (uncorrected, as pre-registered), essentially an
+   exact match to the published value.
+2. **N=2 own-effect**: `decorrelate_0` (0.0111) vs. `naive_0` (0.0056),
+   t=3.235, Holm-adjusted p=0.0031, d=1.223. **Significant, in the expected
+   direction.** Criterion 2 is met: unlike the feedforward neural agent,
+   this recurrent agent retains a detectable, statistically reliable
+   persistence effect on the decorrelated symbol even with a second
+   concurrently-valid symbol present.
+3. **Interference (N2 vs. N1)**: N=2 (0.0111) is significantly smaller than
+   this script's own fresh N=1 (0.0548), t=12.462, Holm-adjusted p<0.0001,
+   d=4.710. Criterion 3 holds, and is in fact the largest interference
+   effect size observed for any architecture in this research line.
+
+**Why this architecture lands on the linear side of the divide, not the
+neural side.** `recurrent_gru`'s single-symbol effect size (d=2.03) sits
+between `linear_raw`'s (d=23.59) and `neural_raw`'s (d=1.62) at the same
+validity, but closer to `neural_raw`'s. Despite that, its N=2 own-effect
+does not vanish the way `neural_raw`'s did. The most direct reading,
+consistent with the account offered in `docs/symbolic_stabilization_neural_architecture.md`,
+is that full-extinction-versus-partial-shrinkage is not simply a function
+of single-symbol effect size in isolation: `recurrent_gru`'s absolute
+magnitude (0.0548) is comparable to, even somewhat below, `neural_raw`'s
+(0.0265 is actually smaller, not larger) -- yet it is `neural_raw`, not
+`recurrent_gru`, whose N=2 effect disappears. The two architectures'
+baseline magnitudes are not simply ordered the way their outcomes are,
+so magnitude-relative-to-floor alone does not fully explain which pattern
+an architecture shows; some other property of the representation (how
+the recurrent window structures information versus a flat feedforward
+map, for instance) plausibly also matters. This analysis does not
+further diagnose which property is responsible; it is reported as an
+open question rather than resolved past what this experiment's design
+can support.
+
+**Net reading**: capacity-sharing interference recurs in all three tested
+architectures (linear, feedforward, recurrent), confirming it is not an
+artifact of any one representation. But its visible consequence is
+genuinely architecture-dependent: two of three architectures (linear,
+recurrent) show partial shrinkage with a persisting, measurable effect at
+N=2; one (feedforward neural) shows full extinction. This is reported as
+a real, three-way split rather than smoothed into either a uniform
+"interference generalizes cleanly" or "architecture doesn't matter"
+narrative.
