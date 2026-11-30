@@ -199,6 +199,71 @@ the CDS structural limitation). This is reported in full, as a negative
 and partially inconclusive result, rather than read selectively for the
 one test that came out "significant in the right direction."
 
+## Diagnostic addendum: what actually causes the N=2 naive-baseline inflation
+
+Written after the Result section above, following a direct request to
+diagnose the artifact before attempting any architectural redesign.
+**This overturns the mechanistic hypothesis offered in the Result
+section above (that self-attention's cross-token softmax mixing was
+responsible). It was not.** Two cheap, targeted checks
+(`analysis/diagnose_attention_architecture_artifact.py`, exploratory,
+not pre-registered -- diagnosing an already-observed anomaly, not
+testing a new hypothesis fixed in advance):
+
+1. **Is the inflation present at initialization (zero training), or does
+   it emerge during training?** Fifteen freshly-initialized agents (no
+   training at all) were probed directly at N=1 and N=2. Both are small
+   and comparable (N=1: 0.0018, N=2: 0.0008) -- **no inflation at
+   initialization.** The already-committed trained naive arm's value
+   (0.0723) is reached only after training: trained vs. untrained,
+   t=26.741, p<0.0001, d=10.107. The inflation is a training-time
+   effect, not an architectural sensitivity baked in at random init.
+2. **Is self-attention's cross-token mixing specifically responsible?**
+   A no-attention ablation (`NoAttentionQNet`: identical shared
+   per-symbol embedding and mean-pooling, head unchanged, the
+   self-attention layer simply removed) was trained on the exact same
+   naive-arm condition (symbol 0 decorrelated from episode 1, symbol 1
+   valid throughout, N=2, 15 seeds). **Result: the inflation is
+   unchanged.** No-attention trained naive (0.0735) is statistically
+   indistinguishable from the real attention architecture's trained
+   naive (0.0723): t=-0.330, p=0.744, d=-0.125. Removing self-attention
+   entirely does not fix it.
+
+**The actual mechanism: a shared, weight-tied per-symbol embedding
+generalizes cue-sensitivity across symbols, including to symbols that
+were never predictive.** Both architectures apply the *same* embedding
+weights to every symbol's token. Because symbol 1 is genuinely valid
+throughout the naive arm, training pushes that shared embedding function
+to become sensitive to its token's own cue-bit feature in order to
+extract symbol 1's real predictive value. But since the weights are
+tied, not independent per symbol, that same learned sensitivity applies
+identically when the embedding processes symbol 0's token -- even though
+symbol 0's bit carried zero information for the entire training run.
+Mean-pooling then carries this spurious, symbol-0-directed sensitivity
+into the final Q-values, which the probe (which perturbs only symbol
+0's bit) picks up as a large, illusory `proxy_dependence`. This is not
+an attention-specific problem; it is a direct, if unintended,
+consequence of the specific design choice this experiment used to
+operationalize "explicit per-symbol representation" cheaply --
+weight-tying the embedding across symbols, which turns out to *create* a
+new, different form of cross-symbol interference (via representation
+sharing) rather than avoiding the one this research line already
+established (via value-function/credit-assignment sharing).
+
+**This has a direct, actionable implication for any future attempt at
+this question.** An architecture meant to test whether explicit
+per-symbol separation reduces capacity-sharing interference should not
+weight-tie its per-symbol processing across symbols -- doing so
+reintroduces a representation-level sharing mechanism that can itself
+produce exactly the kind of cross-symbol sensitivity the experiment was
+built to rule out as a cause. A cleaner design would give each symbol
+genuinely independent (non-shared) parameters for at least the first
+stage of processing, combining them only at a later, more explicit
+stage (e.g., independent per-symbol sub-networks producing candidate
+values, combined by a small, separately-parameterized gate), so that
+training on one symbol's validity cannot directly alter the weights used
+to process a different symbol's input.
+
 ## Implementation note on run reliability
 
 This experiment's two architecture-generalization predecessors
