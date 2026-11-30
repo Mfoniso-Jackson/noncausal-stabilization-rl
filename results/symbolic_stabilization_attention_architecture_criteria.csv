@@ -1,0 +1,5 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+"N1_own_effect (uncorrected baseline check, no prior published value for this architecture)",0.020544,0.008951,2.748566,0.010358,,1.038859,
+N2_own_effect,0.075289,0.072344,0.910031,0.370574,0.370574,0.343959,False
+interference_N2_vs_N1,0.075289,0.020544,-12.802019,0.0,0.0,-4.838704,True
+S10_attention_N2_vs_neural_raw_N2,0.075289,0.005264,31.524507,0.0,0.0,11.915123,True

@@ -110,6 +110,95 @@ novel hypothesis.
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
 
+## Result
+
+**S10 is not supported, and not because interference generalizes
+cleanly to this architecture -- because this specific operationalization
+of "explicit symbolic representation" has its own confound, surfaced
+and reported in full rather than smoothed over.**
+
+| test | group A mean | group B mean | t | raw p | holm p | Cohen's d | significant |
+|---|---:|---:|---:|---:|---:|---:|---|
+| N1 own-effect (uncorrected baseline check) | 0.0205 | 0.0090 | 2.749 | 0.0104 | n/a | 1.039 | n/a |
+| N2 own-effect | 0.0753 | 0.0723 | 0.910 | 0.3706 | 0.3706 | 0.344 | **False** |
+| Interference (N2 vs. N1) | 0.0753 | 0.0205 | -12.802 | 0.0000 | 0.0000 | -4.839 | True, but **backwards** |
+| S10 (attention N2 vs. neural_raw N2) | 0.0753 | 0.0053 | 31.525 | 0.0000 | 0.0000 | 11.915 | True (literal) |
+
+Taken at face value, two of these four results look dramatic: a
+highly significant "interference" comparison and a highly significant
+S10 comparison, both suggesting this architecture preserves far more
+persistence than `neural_raw` did. **Both readings are wrong, and the
+pre-registered N2 own-effect test is what reveals why.**
+
+**The N=2 own-effect is not significant (p=0.37): the decorrelate arm
+(0.0753) is statistically indistinguishable from this architecture's own
+naive arm (0.0723) at N=2.** A naive agent, by construction, never
+acquires any association with the pre-decorrelated symbol -- it should
+show a `proxy_dependence` near the measurement floor, as every other
+architecture's N=2 naive control does (`neural_raw`: 0.0055;
+`recurrent_gru`: 0.0056; this architecture's own N=1 naive: 0.0090, all
+close to zero). This architecture's N=2 naive control (0.0723) is
+roughly **13x larger** than `neural_raw`'s and comparable in magnitude to
+its own decorrelate arm. That is not what a genuine, learned,
+decorrelation-surviving persistence effect looks like; it is the
+signature of the *metric itself* responding to architecture structure
+independent of any association ever being learned.
+
+**Diagnosing where the inflation comes from (exploratory, not
+pre-registered): it appears exactly where real multi-token attention
+computation begins, not before.** At N=1, self-attention over a single
+token is degenerate -- softmax over one key is always 1, so the
+attention layer is a pure pass-through and the architecture reduces to
+embed -> pool -> head, structurally close to a flat net. Consistent with
+this, N=1's naive baseline (0.0090) matches `neural_raw`'s N=1 naive
+(0.0085) almost exactly: no inflation. At N=2, attention is no longer
+degenerate -- two tokens, identical in every feature except one scalar
+cue bit, now interact through a real softmax-weighted combination before
+mean pooling. The inflation appears exactly here. The most direct
+reading is that this architecture's own-effect test fails to show
+learned persistence at N=2 not because interference was defeated, but
+because the attention-and-pool pipeline over near-duplicate multi-symbol
+tokens is itself sensitive to a token's own cue bit in a way this
+training budget does not suppress, inflating `proxy_dependence` for
+*both* arms roughly equally and swamping any genuine, smaller,
+decorrelation-related signal that might be underneath it.
+
+**The literal, pre-registered S10 test (criterion 4) is significant and
+in the predicted direction, but this verdict should not be read as
+"explicit symbolic representation reduces interference."** It compares
+raw decorrelate magnitudes across architectures without controlling for
+each architecture's own naive baseline, which was a safe simplification
+when every other architecture's naive baseline was uniformly close to
+zero (true for `linear_raw`, `neural_raw`, `recurrent_gru`) but breaks
+down here because this architecture's own naive baseline is itself
+inflated by roughly the same amount. Reporting S10 as "supported" on
+this literal test alone, without the own-effect result and the
+naive-baseline comparison that explains it, would misrepresent what
+actually happened.
+
+**The "interference" comparison (criterion 3) is significant but in the
+opposite direction from every other architecture tested in this
+research line: N=2's magnitude (0.0753) is more than three times larger
+than N=1's (0.0205), not smaller.** This is not evidence of weaker
+interference; combined with the own-effect null result, it is better
+read as further evidence that N=2's elevated magnitude is substantially
+driven by the architecture-specific inflation described above, not by a
+genuine, more-persistent, learned effect.
+
+**Net reading: this experiment does not answer the question it set out
+to ask, because the specific architecture built to ask it introduced a
+confound of its own.** Whether capacity-sharing interference is a
+property of the shared value-function update or partly an artifact of
+flat input entanglement remains open. What this experiment does
+establish is that giving an architecture explicit per-symbol tokens and
+combining them via attention is not a free way to test that question --
+the combination mechanism itself can introduce exactly the kind of
+representation-dependent measurement artifact this whole research line
+has worked to rule out in every other case (the padded-shape controls,
+the CDS structural limitation). This is reported in full, as a negative
+and partially inconclusive result, rather than read selectively for the
+one test that came out "significant in the right direction."
+
 ## Implementation note on run reliability
 
 This experiment's two architecture-generalization predecessors
