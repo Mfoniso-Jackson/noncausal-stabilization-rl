@@ -1,0 +1,6 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+"N2_naive_baseline_sanity_check (uncorrected, checked first)",0.003333,0.005518,-1.831166,0.077737,,-0.692113,
+"N1_own_effect (uncorrected baseline check, no prior published value for this architecture)",0.023508,0.009261,3.917509,0.000524,,1.480678,
+N2_own_effect,0.006221,0.003333,2.856077,0.007994,0.015988,1.079492,True
+interference_N2_vs_N1,0.006221,0.023508,5.256905,1.4e-05,4.2e-05,1.986921,True
+S10_experts_N2_vs_neural_raw_N2,0.006221,0.005264,0.632364,0.532279,0.532279,0.239011,False
