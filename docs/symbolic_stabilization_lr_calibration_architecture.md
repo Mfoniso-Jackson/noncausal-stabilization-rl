@@ -112,6 +112,33 @@ calibration selection rule in particular is mechanical and fixed before
 any sweep data exists, specifically to prevent post-hoc selection of a
 favorable `lr`.
 
+## Result
+
+**Calibration succeeded almost exactly, and resolves most -- but not all -- of the gap. A small, borderline-significant residual remains even once the confound this experiment was built to remove is actually removed.**
+
+**Phase 1 (calibration sweep)**: the mechanical selection rule chose `lr=0.0003`, whose 5-seed mean final N=1 magnitude (0.1069) was closer to `linear_raw`'s target (0.1099) than any other grid point (next closest: `lr=0.0001` at 0.0613, a much larger gap). The sweep itself is non-monotonic in `lr`: magnitude rises from `lr=0.0001` (0.0613) to a peak at `lr=0.0003` (0.1069), then falls steadily through `lr=0.001` (0.0653), `0.003` (0.0346), `0.01` (0.0234), `0.015` (0.0183) -- an inverted-U, not a simple "smaller lr always retains more" relationship, consistent with too-small a learning rate failing to acquire as strong an association during acquisition in the first place, and too-large a rate causing instability during both acquisition and the intervention phase.
+
+**Phase 2 (calibrated comparison), full 15 seeds at `lr=0.0003`:**
+
+| test | group A mean | group B mean | stat | raw p | holm p | significant |
+|---|---:|---:|---:|---:|---:|---|
+| DiD vs. `hidden_layers=0` | 0.0537 | 0.0707 | 3.091 | 0.0020 | 0.0040 | True |
+| DiD vs. `linear_raw` | 0.0707 | 0.0598 | -2.037 | 0.0417 | 0.0417 | **True, but only just** |
+
+**Retention ratios:**
+
+| condition | N1 | N2 | retention ratio |
+|---|---:|---:|---:|
+| `linear_raw` | 0.1099 | 0.0501 | **45.6%** |
+| Adam, `lr=0.0003` calibrated (this experiment) | **0.1120** | 0.0414 | **37.0%** |
+| `hidden_layers=0` (Adam, `lr=1e-3`, uncalibrated) | 0.0645 | 0.0108 | 16.7% |
+
+**The calibration itself worked almost exactly as intended**: this condition's full 15-seed N=1 magnitude (0.1120) matches `linear_raw`'s (0.1099) to within 0.0021 -- the confound flagged in the previous experiment (a learning-rate numeral meaning something different under Adam than under `linear_raw`'s raw delta rule) is, for practical purposes, removed. Both N=1 and N=2 own-effects are clean and significant here (d=3.465 and d=1.231 respectively), unlike the previous attempt's noisy, non-significant baseline.
+
+**Even with single-symbol baselines properly equalized, a real difference from `linear_raw` persists, though it has shrunk substantially and sits right at the edge of significance.** The retention ratio (37.0%) closes roughly 70% of the total gap between the uncalibrated condition (16.7%) and `linear_raw` (45.6%) -- almost identical, in fraction-of-gap-closed terms, to the previous, uncalibrated experiment's ~69%, but this time starting from a condition whose N=1 baseline is no longer confounded. The DiD test against `linear_raw` is significant, but only marginally (holm p=0.0417, the weakest "significant" result in this entire research line), while the DiD test against `hidden_layers=0` remains comfortably significant (holm p=0.0040) -- this calibrated condition is reliably different from the uncalibrated Adam baseline, and only marginally different from `linear_raw` itself.
+
+**Net reading**: most of the retention-ratio gap between `linear_raw` and Adam-trained linear models is attributable to effective learning-rate mismatch, not a deep, categorical property of the optimizer algorithm. Once that confound is properly calibrated out -- not by copying a raw hyperparameter numeral, but by matching the quantity that actually matters (the resulting single-symbol baseline magnitude) -- the calibrated condition moves the large majority of the way toward `linear_raw`'s behavior. A small residual gap remains, barely significant at conventional thresholds, that this experiment cannot cleanly attribute to any further specific factor (candidates include the precise loss function and gradient-clipping scheme, Adam's momentum/second-moment tracking versus a memoryless delta rule, or simply sampling noise given how marginal the remaining test is). This is reported as the most defensible current answer to the `linear_raw`-vs-everything-else question this research line has pursued across five dedicated experiments: **primarily a learning-rate-calibration effect, with a small, not-yet-resolved remainder.**
+
 ## Implementation note on run reliability
 
 Following the precedent established by every architecture-generalization
