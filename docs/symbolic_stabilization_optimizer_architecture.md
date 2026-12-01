@@ -99,6 +99,31 @@ line.
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
 
+## Result
+
+**Neither clean reading holds: this condition differs significantly from both references. But the direction and magnitude of the shift are themselves informative, and reveal a methodological wrinkle in what "matching hyperparameter values" means across different optimizer algorithms.**
+
+**Primary family (Holm-corrected):**
+
+| test | group A mean | group B mean | stat | raw p | holm p | significant |
+|---|---:|---:|---:|---:|---:|---|
+| DiD vs. `hidden_layers=0` | 0.0537 | 0.0116 | -9.869 | 0.0000 | 0.0000 | True |
+| DiD vs. `linear_raw` | 0.0116 | 0.0598 | 11.843 | 0.0000 | 0.0000 | True |
+
+**Retention ratios:**
+
+| condition | N1 | N2 | retention ratio |
+|---|---:|---:|---:|
+| `linear_raw` (delta rule, lr=0.015, target_update=50) | 0.1099 | 0.0501 | **45.6%** |
+| Adam, `linear_raw` hyperparameters (this experiment) | 0.0183 | 0.0067 | **36.5%** |
+| `hidden_layers=0` (Adam, `neural_raw` hyperparameters) | 0.0645 | 0.0108 | **16.7%** |
+
+**Both pre-registered DiD tests are significant**: this condition differs from `hidden_layers=0` and from `linear_raw`. The literal pre-registered verdict is "neither factor alone explains it cleanly." But the retention ratio itself tells a more informative story than the binary significant/not-significant readout: moving only the hyperparameter values from `neural_raw`'s (`lr=1e-3`, `target_update=200`) to `linear_raw`'s (`lr=0.015`, `target_update=50`), while keeping Adam throughout, moves the retention ratio from 16.7% to 36.5% — **closing roughly 69% of the total gap** between `hidden_layers=0` and true `linear_raw` (0.1984 of a 0.2887-point gap), using only a hyperparameter swap, no change to the optimizer algorithm itself. This points toward hyperparameter values, not optimizer algorithm identity, as the larger contributor, even though a real residual gap (the remaining ~31%, and the two significant DiD tests) remains unexplained by hyperparameters alone.
+
+**A methodological complication tempers this reading, and is reported rather than smoothed over.** This condition's own N=1 single-symbol baseline (0.0183) is surprisingly small — smaller than both references (`linear_raw`'s 0.1099, `hidden_layers=0`'s 0.0645) — and its own-effect tests are not significant at either N=1 (d=0.185, p=0.629) or N=2 (d=-0.117, p=0.759), unlike every other condition tested in this entire research line. The most likely explanation: **a learning-rate *value* does not mean the same thing across optimizer algorithms.** Adam normalizes each parameter's step by a running estimate of its own gradient-magnitude history, while `linear_raw`'s hand-written delta rule applies a raw, unnormalized step of size `lr * error / batch_size`. Copying the numeral `0.015` from one to the other does not hold the *effective* step size fixed; here, it appears to have made Adam's updates too large (or otherwise poorly scaled) for stable learning in this specific setting, producing a noisier, weaker, and barely-detectable baseline effect even at N=1. The retention-ratio comparison above is still informative in direction, but should be read as suggestive rather than decisive, given that it rests on an N=1 baseline this noisy.
+
+**Net reading**: hyperparameter values (most likely `target_update` frequency, or the interaction between `lr` and Adam's normalization, rather than `lr`'s raw numeral) appear to explain the majority of the gap between `hidden_layers=0` and `linear_raw`, but this experiment's specific attempt to hold "hyperparameter values" fixed across optimizers was itself imperfect, given that `lr` is not a comparable quantity across a raw delta rule and Adam. A cleaner follow-up would tune Adam's learning rate independently (e.g., via a small sweep) to match `linear_raw`'s N=1 baseline magnitude first, then ask whether *that* matched-baseline condition's retention ratio resembles `linear_raw`'s -- holding effective single-symbol learning strength fixed rather than a raw hyperparameter numeral.
+
 ## Implementation note on run reliability
 
 Following the precedent established by every architecture-generalization

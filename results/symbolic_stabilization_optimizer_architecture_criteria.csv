@@ -1,0 +1,7 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,significant
+N2_naive_baseline_sanity_check,0.007236,0.007694,-0.261867,0.795341,,-0.098976,
+N1_own_effect,0.018251,0.015601,0.48839,0.629077,,0.184594,
+N2_own_effect,0.006669,0.007236,-0.30949,0.75924,,-0.116976,
+interference_N2_vs_N1,0.006669,0.018251,-2.924551,0.006764,,-1.105375,
+S12_DiD_vs_hidden_layers0,0.053719,0.011582,-9.868548,0.0,0.0,,True
+S12_DiD_vs_linear_raw,0.011582,0.059815,11.843022,0.0,0.0,,True
