@@ -109,6 +109,82 @@ hypothesis tests):**
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
 
+## Result
+
+**S11 is not supported, and not merely "unsupported" -- the data point
+in the opposite direction from what it predicted. Hidden-layer depth,
+once properly isolated from the optimizer and hyperparameters that
+differ between `linear_raw` and every Adam-based agent in this line,
+does not drive interference severity.**
+
+**Primary family (Holm-corrected):**
+
+| test | group A mean | group B mean | stat | raw p | holm p | Cohen's d | significant |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `hidden_layers=0` N2 own-effect | 0.0108 | 0.0077 | 2.311 | 0.0284 | 0.0568 | 0.873 | False |
+| `hidden_layers=1` N2 own-effect | 0.0071 | 0.0047 | 1.472 | 0.1523 | 0.1523 | 0.556 | False |
+| S11 key test (DiD, depth 0 vs. 2) | 0.0537 | 0.0212 | -7.549 | 0.0000 | 0.0000 | n/a | True |
+
+**Retention ratios (descriptive):**
+
+| hidden_layers | N1 | N2 | retention ratio |
+|---:|---:|---:|---:|
+| 0 (linear, Adam-trained) | 0.0645 | 0.0108 | **16.7%** |
+| 1 | 0.0317 | 0.0071 | 22.4% |
+| 2 (reused `neural_raw`) | 0.0265 | 0.0053 | 19.9% |
+
+**Neither own-effect test survives correction.** `hidden_layers=0`'s
+N=2 own-effect is suggestive but not significant after correction
+(holm p=0.057, raw p=0.028, d=0.87); `hidden_layers=1`'s is nowhere
+close (holm p=0.152, d=0.56). Even the purely linear condition does not
+show a robust, corrected-significant surviving effect at N=2 -- already
+a first hint that this architecture does not behave like `linear_raw`.
+
+**The key pre-registered test is significant, but in the direction
+opposite to what S11 predicted.** S11 predicted `hidden_layers=2` would
+show a *larger* absolute N1-to-N2 drop (more severe interference) than
+`hidden_layers=0`. Instead, `hidden_layers=0`'s absolute drop (0.0537)
+is more than double `hidden_layers=2`'s (0.0212): z=-7.549, p<0.0001,
+with `hidden_layers=0` showing the larger drop, not the smaller one.
+
+**This inversion is explained by the same absolute-vs-proportional trap
+this project already learned to watch for in
+`docs/symbolic_stabilization_uncertainty_interference_interaction.md`.**
+`hidden_layers=0`'s N=1 baseline (0.0645) is more than double
+`hidden_layers=2`'s (0.0265) -- depth changes the *single-symbol*
+magnitude substantially, not just the N1-to-N2 ratio, so a larger
+absolute drop from a larger starting point is not evidence of more
+severe proportional interference. The retention ratios are the more
+informative comparison here, and they tell a clear, different story:
+**0.167, 0.224, 0.199 for depths 0, 1, 2 -- not a monotonic trend, not
+even a clearly ordered one. All three cluster in the same ~17-22% band.**
+The purely linear condition, trained with `neural_raw`'s own
+Adam/replay/target-network machinery, shows essentially the *same*
+severe proportional interference as the two-hidden-layer network --
+nothing resembling `linear_raw`'s ~46% retention.
+
+**Net reading: hidden-layer depth is ruled out as the driver of the
+retention-ratio pattern noticed in
+`docs/symbolic_stabilization_experts_architecture.md`.** Combined with
+that experiment's own finding (ruling out weight-tying across symbols)
+and the attention experiment's diagnostic (ruling out flat entanglement,
+via the no-attention ablation showing the same inflation), this is now
+the third specific representational/architectural explanation tested
+and ruled out. What remains different between `linear_raw` and every
+other architecture tested in this entire research line -- including
+this experiment's own `hidden_layers=0` condition, which matches
+`linear_raw`'s lack of a hidden layer exactly -- is the optimizer and
+its associated hyperparameters: `linear_raw` uses a hand-written
+SGD-style delta rule (`agents/dqn_agent.py::DQNAgent`, no Adam, a
+different learning rate, replay size, batch size, and target-update
+frequency), while every other architecture in this line, including this
+one, uses Adam with replay and a target network matched to `neural_raw`'s
+own established values. This experiment does not test the
+optimizer/update-rule hypothesis directly; it is offered as the next,
+now substantially better-motivated, candidate explanation, having
+narrowed the field from "representation" (ruled out on three separate,
+independently-tested axes) to "learning dynamics."
+
 ## Implementation note on run reliability
 
 Following the precedent established by every architecture-generalization

@@ -1,0 +1,10 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,significant
+depth0_N1_own_effect,0.064492,0.016617,10.680019,0.0,,4.036664,
+depth1_N1_own_effect,0.031656,0.009893,5.713885,4e-06,,2.159643,
+depth0_interference_N2_vs_N1,0.010773,0.064492,-33.653512,0.0,,-12.719802,
+depth1_interference_N2_vs_N1,0.007086,0.031656,-7.089805,0.0,,-2.679691,
+DiD_depth0_vs_depth1 (exploratory),0.053719,0.024571,-7.639422,0.0,,,
+DiD_depth1_vs_depth2 (exploratory),0.024571,0.021224,-0.632432,0.527104,,,
+depth0_N2_own_effect,0.010773,0.007694,2.310958,0.028415,0.05683,0.873457,False
+depth1_N2_own_effect,0.007086,0.00467,1.471577,0.152286,0.152286,0.556203,False
+S11_DiD_depth0_vs_depth2,0.053719,0.021224,-7.548575,0.0,0.0,,True
