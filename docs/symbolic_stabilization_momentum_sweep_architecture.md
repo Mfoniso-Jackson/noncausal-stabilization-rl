@@ -93,6 +93,37 @@ reading this experiment is primarily built to inform.
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
 
+## Result
+
+**Neither reading from the pre-registration holds cleanly: momentum, isolated from Adam's additional per-parameter adaptive normalization, does not produce a statistically detectable effect on the retention ratio across the tested range, and the pattern across momentum levels is not even monotonic.**
+
+**Calibration**: `momentum=0.5` selected `lr=0.01` (N=1 magnitude 0.1040, close to target); `momentum=0.9` selected `lr=0.001` (N=1 magnitude 0.1056, also close). Both calibrations worked as intended -- own-effect tests are clean and significant at both N for both momentum levels (N=1: d=3.42 and d=2.77; N=2: d=1.33 and d=0.99).
+
+**Primary family (Holm-corrected) -- all four tests non-significant:**
+
+| test | group A mean | group B mean | stat | raw p | holm p | significant |
+|---|---:|---:|---:|---:|---:|---|
+| `m=0.5` DiD vs. `momentum=0` | 0.0557 | 0.0621 | 0.637 | 0.5244 | 1.0000 | False |
+| `m=0.5` DiD vs. Adam-calibrated | 0.0621 | 0.0707 | 1.073 | 0.2834 | 0.8503 | False |
+| `m=0.9` DiD vs. `momentum=0` | 0.0557 | 0.0559 | 0.015 | 0.9879 | 1.0000 | False |
+| `m=0.9` DiD vs. Adam-calibrated | 0.0559 | 0.0707 | 1.531 | 0.1258 | 0.5031 | False |
+
+**Retention ratios across the full dose-response:**
+
+| condition | retention ratio |
+|---|---:|
+| `linear_raw` | 45.6% |
+| SGD, `momentum=0.0` | 47.1% |
+| SGD, `momentum=0.5` (this experiment) | **40.3%** |
+| SGD, `momentum=0.9` (this experiment) | **47.1%** |
+| Adam, calibrated (momentum + adaptive normalization) | 36.9% |
+
+**The pattern is not a graded dose-response -- it is not even monotonic.** `momentum=0.9` (47.1%) is statistically and numerically indistinguishable from `momentum=0` (47.1%), while `momentum=0.5` sits lower (40.3%), numerically closer to Adam's calibrated ratio but still not significantly different from either reference. A real, monotonic momentum effect would predict `momentum=0.9` (the strongest momentum tested, structurally closest to Adam's own momentum term) to show the clearest shift toward Adam's ratio; instead it shows none at all.
+
+**Net reading**: this experiment does not find evidence that momentum, in isolation from Adam's additional per-parameter adaptive (RMSprop-style) normalization, drives the small residual gap found in `docs/symbolic_stabilization_lr_calibration_architecture.md`. Momentum values spanning a wide, commonly-used range (0 to 0.9) produce retention ratios statistically indistinguishable from both the momentum-free SGD baseline and the full Adam-calibrated condition. This points away from momentum as the primary driver and reorients the remaining candidate toward Adam's per-parameter adaptive normalization specifically -- untested directly here, since isolating it from momentum would require a different optimizer configuration (e.g. RMSprop without momentum) not covered by this experiment's design.
+
+**An honest power caveat**: the residual this experiment set out to explain was itself only marginally significant in the lr-calibration experiment (holm p=0.0417) -- a small effect to begin with. With 15 seeds per condition, this design may lack the power to detect a momentum effect of comparable size if one exists; the non-significant results above should be read as "no effect detected at this scale," not as strong evidence that momentum's true effect is exactly zero.
+
 ## Implementation note on run reliability
 
 Following the precedent established by every experiment in this chain,
