@@ -99,5 +99,97 @@ def figure_dose_response():
     print("wrote", path)
 
 
+AQUA = "#00957c"
+
+
+def figure_architecture_optimizer():
+    """Figure 2: retention ratio (N2/N1) across every architecture and
+    optimizer condition tested in Sections 7.11-7.18, directly from the
+    already-committed numbers cited in those sections and in Section 7.14's
+    cross-architecture synthesis. Three groups, by what varies: Adam-trained
+    architectures (7.11, 7.12, 7.14), the hidden-depth ablation (7.15, same
+    Adam/replay/target-network machinery, only depth varies), and the
+    optimizer-isolation chain on the identical linear architecture (7.16,
+    7.17, 7.18). `linear_raw` itself (7.2) is a dashed reference line, not a
+    bar, since every comparison in the text is made against it."""
+
+    groups = [
+        (
+            "architecture (Adam, varying representation)",
+            BLUE,
+            [
+                ("neural_raw (7.11)", 0.1988),
+                ("recurrent_gru (7.12)", 0.2019),
+                ("independent experts (7.14)", 0.2646),
+            ],
+        ),
+        (
+            "hidden-layer depth (Adam, varying depth only)",
+            ORANGE,
+            [
+                ("depth=0, linear (7.15)", 0.1670),
+                ("depth=1 (7.15)", 0.2239),
+                ("depth=2, =neural_raw (7.15)", 0.1988),
+            ],
+        ),
+        (
+            "optimizer isolation (linear architecture, varying optimizer)",
+            AQUA,
+            [
+                ("Adam, lr=0.015 uncalibrated (7.16)", 0.3654),
+                ("Adam, lr=0.0003 calibrated (7.16)", 0.3691),
+                ("SGD, momentum=0 (7.17)", 0.4710),
+                ("SGD, momentum=0.5 (7.18)", 0.4027),
+                ("SGD, momentum=0.9 (7.18)", 0.4710),
+            ],
+        ),
+    ]
+    reference = 0.4557  # linear_raw, Section 7.2
+
+    labels, values, colors = [], [], []
+    for _, color, rows in groups:
+        for label, value in rows:
+            labels.append(label)
+            values.append(value)
+            colors.append(color)
+
+    n = len(labels)
+    y = list(range(n, 0, -1))  # first row at top
+
+    fig, ax = plt.subplots(figsize=(9.6, 7.0))
+
+    ax.axvline(reference, color=INK_MUTED, linewidth=1.5, linestyle=(0, (3, 2)), zorder=1)
+    ax.text(reference - 0.012, n + 0.9, f"linear_raw (reference): {reference:.1%}", fontsize=9.5, color=INK_SECONDARY, ha="right", va="bottom")
+
+    bars = ax.barh(y, values, height=0.6, color=colors, zorder=2)
+    for yi, v in zip(y, values):
+        ax.text(v + 0.008, yi, f"{v:.1%}", va="center", ha="left", fontsize=9.5, color=INK_SECONDARY, fontweight="bold")
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=9.5)
+    ax.set_xlim(0, 0.56)
+    ax.set_ylim(0.3, n + 1.5)
+    ax.set_xlabel("N1-to-N2 retention ratio (higher = less capacity-sharing interference)")
+    ax.set_title("It's the optimizer, not the architecture", loc="left", fontsize=13, color=INK_PRIMARY, pad=14)
+    strip_spines(ax)
+    ax.tick_params(axis="y", pad=6)
+    ax.grid(axis="y", visible=False)
+
+    from matplotlib.patches import Patch
+
+    legend_handles = [Patch(facecolor=color, label=name) for name, color, _ in groups]
+    fig.legend(handles=legend_handles, frameon=False, loc="center", bbox_to_anchor=(0.60, 0.195), labelcolor=INK_SECONDARY, fontsize=8.8, ncol=1)
+
+    fig.subplots_adjust(left=0.30, right=0.97, top=0.92, bottom=0.33)
+    fig.text(0.02, 0.025, "Three representational/depth explanations (top two groups) all cluster well below linear_raw; only properly-calibrated,\nmomentum-free SGD (bottom group) closes the gap. Every bar except the reference line uses Adam's or SGD's replay/target-\nnetwork loop, not linear_raw's hand-written delta rule.", fontsize=7.8, color=INK_MUTED, ha="left")
+
+    os.makedirs(FIGURES_DIR, exist_ok=True)
+    path = os.path.join(FIGURES_DIR, "architecture_optimizer_retention.png")
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    print("wrote", path)
+
+
 if __name__ == "__main__":
     figure_dose_response()
+    figure_architecture_optimizer()
