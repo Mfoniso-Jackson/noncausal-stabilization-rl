@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,bootstrap_diff_lo,bootstrap_diff_hi,significant
+N1_own_effect,0.016605,0.014664,1.162464,0.249808,0.499616,0.305277,-0.001196,0.005217,False
+N2_own_effect,0.038614,0.034863,0.866537,0.389767,0.499616,0.227564,-0.004489,0.011973,False
+interference_N2_vs_N1,0.038614,0.016605,6.14583,0.0,0.0,1.613973,0.015312,0.028873,True
