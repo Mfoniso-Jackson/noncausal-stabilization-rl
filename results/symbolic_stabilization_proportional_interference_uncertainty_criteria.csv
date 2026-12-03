@@ -1,0 +1,7 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,significant
+absolute_DiD_replication,0.060592,0.019727,-43.693668,0.0,0.0,True
+S20_proportional_bootstrap,0.451072,0.497502,0.046431,,,True
+N1_noise0_own_effect,0.110382,0.007817,100.545502,0.0,,
+N1_noise6_own_effect,0.039258,0.003538,54.002923,0.0,,
+N2_noise0_own_effect,0.04979,0.003062,85.696563,0.0,,
+N2_noise6_own_effect,0.019531,0.002268,32.588512,0.0,,
