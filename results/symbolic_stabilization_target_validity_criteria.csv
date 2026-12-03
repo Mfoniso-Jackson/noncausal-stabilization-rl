@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,significant
+N2_v0.5_own_effect,0.021359,0.003525,19.040192,0.0,0.0,7.196487,True
+S19_DiD_v0.5_vs_v0.95,0.040573,0.059815,14.074013,0.0,0.0,,True
+N2_naive_baseline_sanity_check,0.003525,0.003525,0.0,1.0,,0.0,
