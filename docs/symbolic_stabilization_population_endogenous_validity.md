@@ -197,4 +197,18 @@ same discipline as every prior pre-registration in this project.
 
 ## Result
 
-(To be filled in after the experiment runs.)
+**The machinery works cleanly (both manipulation checks are large and decisive), and the primary test is a clean null: P1 is not supported at this pilot's scale.**
+
+| test | group A mean | group B mean | t | p | Cohen's d | significant |
+|---|---:|---:|---:|---:|---:|---|
+| P1 (interacting vs. trajectory-matched control) | 0.0378 | 0.0380 | -0.48 | 0.635 | -0.18 | No |
+| P1a (interacting vs. zero-validity floor) | 0.0378 | 0.0077 | 63.31 | <0.0001 | 23.93 | Yes |
+| P1b (control vs. zero-validity floor) | 0.0380 | 0.0077 | 65.50 | <0.0001 | 24.76 | Yes |
+
+**The population machinery itself is validated.** Both manipulation checks are enormous and unambiguous (d=23.9, d=24.8) -- a population that experienced a real validity history (whether self-produced or exogenously replayed) shows dramatically more post-decorrelation population-level cue-dependence than a population that never had any valid cue at all. The round-based training loop, the feedback function, the trajectory-matched control, and the run-level (not agent-level) statistics all behave exactly as intended.
+
+**The primary test (P1) finds no detectable difference between interacting and trajectory-matched control.** The two arms' final-post-intervention population means (0.0378 vs. 0.0380) are nearly identical, `p=0.635`, `d=-0.18` -- far from significant. Per this pre-registration's own fixed reading, this is reported as a clean null: at 20 agents/run and 15 independent runs, exposure to a self-produced validity history produces no detectable extra (or reduced) persistence relative to exposure to the exact same realized history supplied exogenously.
+
+**A relevant descriptive finding, not anticipated in the pre-registration**: the feedback loop converges to a narrow, consistent final-acquisition-round validity across all 15 interacting runs (min=0.325, mean=0.340, max=0.355) -- not the widely divergent trajectories the "no direction predicted in advance" framing implicitly left room for. With `V_FLOOR=0.1, K=5.0`, this population-feedback rule has an apparent fixed point near reliance ~0.048 (validity ≈ 0.1 + 5*0.048 ≈ 0.34), reached similarly regardless of the run's own random seed. This matters for how to read the null: it is not just a matter of this pilot's statistical power being low in the abstract -- the *specific* mechanism this design could have detected (a self-produced trajectory differing in some run-to-run-variable way from an exogenously-matched one) had comparatively little room to operate, because the self-produced trajectories themselves vary little from run to run at this parameterization. A design that pushed the loop away from this apparent fixed point (a different `K`/`V_FLOOR`, or a feedback rule with more path-dependence) might be a more informative test of the same question than simply adding more runs at these same settings.
+
+**Reading**: P1 is not supported. This is read as a genuine (if narrow) null for this specific pilot's parameterization, not a power failure in the generic sense -- the manipulation checks show the experiment had ample power to detect large effects, and the realized-trajectory convergence shows *why* this particular comparison had less to find than a wider range of self-produced trajectories might have offered. The core deliverable of this pilot was the machinery -- the population-level naive control and the correlated-units (run-level) statistics the scoping document flagged as this project's hardest open methodological question -- and that machinery is now built, validated by its own manipulation checks, and available for a follow-up that varies the feedback rule's parameters before concluding anything stronger about endogenous validity's population-level consequences.
