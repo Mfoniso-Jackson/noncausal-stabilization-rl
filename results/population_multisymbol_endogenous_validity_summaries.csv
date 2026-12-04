@@ -1,0 +1,8 @@
+arm,mean_final_post_proxy_dependence,n
+"interacting_N1 (P1, reused)",0.037772,15
+"control_N1 (P1, reused)",0.037991,15
+interacting_n2_real,0.007204,15
+control_n2_real,0.007334,15
+interacting_n2_padded,0.029784,15
+control_n2_padded,0.029398,15
+floor_n2,0.006894,15

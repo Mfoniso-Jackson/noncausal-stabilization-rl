@@ -155,4 +155,24 @@ same discipline as every prior pre-registration in this project.
 
 ## Result
 
-(To be filled in after the experiment runs.)
+**P2_DiD itself is a clean null, replicating P1's own null pattern at N=2 -- but the secondary tests show the multi-symbol capacity-sharing mechanism clearly operates at the population level, reproduce this report's own shape/competition decomposition ratio almost exactly, and surface one genuinely new finding the pre-registration did not anticipate.**
+
+| test | detail | stat | p | Cohen's d | significant |
+|---|---|---:|---:|---:|---|
+| P2_DiD (primary) | diff_interacting(N1-N2_real)=0.0306, diff_control(N1-N2_real)=0.0307 | z=0.18 | 0.855 | -- | No |
+| P2_direct (interacting vs. control, N2_real) | 0.0072 vs. 0.0073 | t=-0.83 | 0.411 | -0.32 | No |
+| P2a (real vs. padded companion, interacting) | 0.0072 vs. 0.0298 | t=-65.07 | <0.0001 | -24.60 | Yes |
+| P2b (padded companion vs. N1, interacting) | 0.0298 vs. 0.0378 | t=-17.07 | <0.0001 | -6.45 | Yes |
+| P2c (interacting, real, vs. floor) | 0.0072 vs. 0.0069 | t=1.34 | 0.190 | 0.51 | No |
+| P2d (control, real, vs. floor) | 0.0073 vs. 0.0069 | t=1.86 | 0.074 | 0.70 | No |
+| P2e (interacting, padded, vs. floor) | 0.0298 vs. 0.0069 | t=58.69 | <0.0001 | 22.18 | Yes |
+
+**P2_DiD (primary) is not significant.** The N1-to-N2 gap between the interacting and trajectory-matched control arms is statistically indistinguishable regardless of whether a companion symbol is present (`z=0.18, p=0.855`). P1's own null (no detectable self-produced-vs-exogenous difference) replicates directly at N=2 as well (`P2_direct`, `p=0.411`) -- consistent, not contradictory, evidence that this specific feedback mechanism's null is not an artifact of the single-cue setting.
+
+**But the shape/competition decomposition (P2a, P2b) reproduces this report's own established within-agent pattern almost exactly, now at the population level.** Of the total drop from N=1 (0.0378) to real-N2 (0.0072), the shape-only portion (N=1 to padded-N2, 0.0378->0.0298) is **26.1%** of the total drop, and the genuine-competition portion (padded-N2 to real-N2, 0.0298->0.0072) is **73.9%** -- closely matching Sections 7.3/7.5's own within-agent decomposition (roughly 20-30% shape / 70-80% genuine competition, at two independent single-agent steps). This is a new, convergent replication of this report's central mechanism at population scale, not anticipated with this precision in the pre-registration.
+
+**An unanticipated finding: population-level persistence with a real companion is fully extinguished, not merely shrunk.** Neither `interacting_n2_real` nor `control_n2_real` differs significantly from the zero-validity floor (`P2c: p=0.190`, `P2d: p=0.074`) -- population-level target persistence, once a real, highly-valid companion is present, is statistically indistinguishable from never having had a valid cue at all. This parallels, at population scale, this report's own single-agent finding (Section 7.11) that some conditions show full extinction under competition rather than partial, persisting shrinkage -- here, full extinction is what a real companion produces at this pilot's population scale, where the single-cue case (P1a) showed robust, clearly-above-floor persistence.
+
+**A further, purely descriptive mechanistic observation**: the feedback loop's own equilibrium validity is *lower* when a real companion is present (final-round validity: mean 0.162, real companion) than when the companion is a non-informative dummy (mean 0.292) or absent entirely (P1's N=1: mean 0.340). This is a coherent reading, not a tested claim: competition for shared capacity appears to reduce the population's own behavioural reliance on the target symbol during acquisition, which (through the feedback rule) further lowers the validity the target symbol produces for itself -- a feedback-amplified channel for capacity-sharing interference, on top of the direct effect P2a already shows, that this pre-registration did not anticipate and this pilot was not designed to test formally.
+
+**Reading**: P2 (the specific DiD interaction this pilot pre-registered) is not supported -- population-level endogenous-validity feedback does not detectably change the size of the self-produced-vs-exogenous gap when multi-symbol competition is added, any more than it did without it. But this experiment's secondary tests are the first population-scale evidence that this report's own central mechanism -- capacity-sharing interference, decomposed into shape and genuine competition in almost exactly this report's own established proportions -- operates at population scale too, and that it can drive population-level persistence all the way to the floor under real competition, a stronger consequence than the single-cue population pilot (P1) showed on its own. The feedback-loop-equilibrium observation is a specific, concrete lead for a future, more targeted test of how population-level feedback and within-agent capacity-sharing actually compound, rather than the direct DiD interaction this pilot checked for and did not find.
