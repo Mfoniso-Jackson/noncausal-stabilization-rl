@@ -16,7 +16,8 @@ pre-registered evidence trail.
 
 Continuing this project? Start with `docs/mission_playbook.md` -- the
 mission, the standing methodological discipline, and a prioritized,
-living roadmap of what's actually left to do.
+living roadmap of what's actually left to do. For the longer-horizon
+ambition that roadmap serves, see `docs/vision_playbook.md`.
 
 ## Research Question
 

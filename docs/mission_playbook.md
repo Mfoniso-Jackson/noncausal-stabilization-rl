@@ -12,6 +12,11 @@ is opened, in the same commit as the result. Treat it the way the
 reports' own Future Research sections are treated: a living record, not
 a one-time writeup.
 
+For the bigger picture this roadmap is walking toward -- where the
+project is headed over a longer horizon and why it matters beyond this
+repository -- see `docs/vision_playbook.md`. That document changes
+rarely; this one changes often.
+
 ## 1. Mission
 
 **The question**: under what conditions does a reinforcement learning
