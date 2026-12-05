@@ -17,6 +17,11 @@ project is headed over a longer horizon and why it matters beyond this
 repository -- see `docs/vision_playbook.md`. That document changes
 rarely; this one changes often.
 
+For how a roadmap item actually moves from idea to merged result --
+lifecycle states, sizing and scheduling a run, session/container
+continuity, and a live status board of every item's current state --
+see `docs/project_management_playbook.md`.
+
 ## 1. Mission
 
 **The question**: under what conditions does a reinforcement learning

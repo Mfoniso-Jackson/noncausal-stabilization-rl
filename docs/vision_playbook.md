@@ -1,8 +1,11 @@
 # Vision Playbook
 
 The mission playbook (`docs/mission_playbook.md`) is the map for the
-next move: methodology, discipline, a prioritized backlog. This
-document is the horizon that backlog is walking toward. Read it when
+next move: methodology, discipline, a prioritized backlog. The project
+management playbook (`docs/project_management_playbook.md`) is how a
+backlog item actually gets executed: lifecycle, sizing, continuity, a
+live status board. This document is the horizon that backlog is walking
+toward. Read it when
 picking tactical roadmap items feels directionless, or before deciding
 whether a new, bigger idea belongs on the roadmap at all. It should
 change rarely -- only when the project's actual ambition shifts, not

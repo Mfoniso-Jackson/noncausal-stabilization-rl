@@ -1,0 +1,137 @@
+# Project Management Playbook
+
+The mission playbook (`docs/mission_playbook.md`) says *what* the
+standing discipline is and *what* is prioritized. The vision playbook
+(`docs/vision_playbook.md`) says *why* and *how far*. This document is
+the operational layer underneath both: how a work item actually moves
+from idea to merged result, how to size and schedule it, how it
+survives a session or container dying mid-run, and what state
+everything is currently in. Update the status board (Section 4) in the
+same commit that changes an item's state -- it is the one piece of this
+document meant to change often; everything above it changes rarely.
+
+## 1. Work Item Lifecycle
+
+Every roadmap item in the mission playbook moves through the same
+states, each with a concrete, checkable exit condition:
+
+| State | Exit condition |
+|---|---|
+| **Proposed** | Named on the mission playbook's roadmap, not yet started. |
+| **Pre-registered** | `docs/<name>.md` written (design, metrics, fixed success/failure criteria) and the runner script exists, both committed and pushed on a dedicated feature branch. No data collected yet. |
+| **Running** | The runner is executing (foreground or background). Checkpoint files may exist on disk but are not committed if the run is still in progress. |
+| **Results folded** | The run finished; the pre-registration doc got its `## Result` section; the relevant report got its new `### 7.N` subsection, Statistical Analysis table row, and Future Research item strikethrough (plus Limitations/Abstract if load-bearing enough, per the mission playbook's discipline item 8); `pytest tests/ -q` passes; all of this is committed and pushed on the same feature branch. |
+| **Merged** | The feature branch is merged into `main`, pushed, and the local branch deleted. (A remote-delete 403 under this environment's proxy is not a blocker -- see mission playbook discipline item 7.) |
+| **Closed** | Recorded in the mission playbook's Closed section with a one-line pointer to the section that closed it. |
+
+A roadmap item is never "in progress" in some vaguer sense than this
+table -- if it can't be placed in one of these six states, something
+is wrong (usually: results exist uncommitted, or a branch was merged
+without the manuscript edits).
+
+## 2. Sizing and Scheduling a New Experiment
+
+Before launching a real run, in order:
+
+1. **Smoke-test the pipeline first**, at drastically reduced
+   seeds/episodes, pointed at scratch output paths (not `results/`/
+   `reports/`), to catch wiring bugs before spending real compute. This
+   has caught real issues this project's own history (e.g., confirming
+   a new script's checkpoint/resume logic actually works before
+   trusting it on a 20+ minute run).
+2. **Time one real-budget seed** for each distinct condition (a linear
+   agent and a neural agent can differ by 5-10x). Multiply by seed
+   count and arm count to get a total estimate.
+3. **Pick foreground vs. background from that estimate**, not from
+   habit: comfortably under the foreground tool's timeout, run in the
+   foreground and read the result directly; anything that might
+   approach it, launch expecting an automatic background handoff (or
+   request background explicitly) and continue other work rather than
+   polling.
+4. **Checkpoint anything over a couple of minutes**, per
+   (condition, arm, seed) at minimum -- this is what makes "it got
+   killed at 70% done" a non-event instead of a lost run. See the
+   mission playbook discipline item 6 for the pattern; every experiment
+   runner added in this project's recent history follows it.
+5. **Batch independent small experiments rather than strictly
+   sequencing them** when they don't share output files or depend on
+   each other's results. Several Tier 1 roadmap items (the per-weight
+   trajectory inspection, a PPO seed top-up, the `neural_interaction_only`
+   diagnosis) are independent of one another and could be pre-
+   registered and launched in parallel background runs instead of one
+   after another, if session time is the binding constraint. Sequence
+   strictly only when one item's design genuinely depends on another's
+   output.
+
+## 3. Session and Container Continuity
+
+This project's work happens across sessions and containers that do not
+persist local state between them. Only what is committed and pushed to
+git survives. Concretely:
+
+- **A container swap loses everything not in git -- including
+  installed dependencies.** This has already happened once in this
+  project's history: a fresh container had no `scipy`/`torch`/etc.
+  installed despite `requirements.txt` listing them, because `pip
+  install` output is not part of the repository. The fix is always
+  `pip install -r requirements.txt` (or, if time matters, letting
+  `pytest` fail first to confirm what's actually missing before
+  reinstalling everything blindly).
+- **First action after any environment-identity change** (a new
+  container, a working-directory jump the session didn't initiate):
+  `git status`, `git log --oneline -5`, `git branch --show-current`,
+  then `pytest tests/ -q`. If the test suite fails on an import error
+  rather than a real regression, reinstall dependencies before doing
+  anything else. Never assume prior in-memory or on-disk state survived
+  a container boundary; verify it did.
+- **This is why discipline item 7 (commit the pre-registration doc and
+  script before or during the run, not after) matters operationally,
+  not just procedurally**: if the session or container is lost mid-run,
+  the only recoverable state is whatever was already pushed. A run that
+  dies with nothing pushed yet has to be redesigned from memory; a run
+  that dies after the pre-registration and script were pushed can be
+  resumed (or at worst, rerun) from exactly where the checkpoint left
+  off.
+- **A long-running background job and a container-identity change can
+  overlap.** If a background run was launched and the working directory
+  or container then changes, confirm the job is still the one actually
+  running (its output file path, named in the launch result, still
+  resolves) before trusting a later "completed" notification.
+
+## 4. Status Board
+
+One row per mission-playbook roadmap item. Update the **State** column
+in the same commit that changes it; update **Notes** when a dependency
+or blocker changes, not on every touch.
+
+| # | Item | Tier | State | Notes |
+|---|---|---|---|---|
+| 1 | Per-weight update trajectory inspection (Adam vs. SGD) | 1 | Proposed | Independent of #2, #3 -- candidate for parallel batching (Section 2.5). |
+| 2 | PPO seed top-up | 1 | Proposed | Mechanical: rerun existing pipeline at more seeds, same pattern as S20/S22. |
+| 3 | Diagnose `neural_interaction_only` reversed-direction result | 1 | Proposed | Scoped diagnostic; does not affect the conclusion it sits inside. |
+| 4 | Population pilot follow-up on equilibrium-validity lead | 2 | Proposed | Needs a new, purpose-built pilot design, not just more seeds on P1/P2. |
+| 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | Proposed | Model-design work, not a new environment or agent. |
+| 6 | Sweep more target-validity levels | 2 | Proposed | Extends Section 7.22's two-point check. |
+| 7 | Joint capacity x representation x intervention sweep | 2 | Proposed | Replaces several one-axis sweeps with one factorial design. |
+| 8 | Hidden-stochastic-reward-variable reconstruction (Family C) | 2 | Proposed | Confirms a design-level argument empirically. |
+| 9 | Capacity-sharing on an on-policy algorithm with a real single-symbol baseline | 3 | Proposed, **blocked** | Blocked until a non-null on-policy single-symbol baseline exists; PPO itself does not provide one (Section 7.21). |
+| 10 | A third, structurally distinct environment | 3 | Proposed | New environment-family infrastructure. |
+| 11 | Systematic PPO hyperparameter sweep | 3 | Proposed | Independent of #9; does not require #9 to be unblocked first. |
+| 12 | True population/ecosystem scale (beyond the 20-agent pilots) | 3 | Proposed, **gated** | Explicitly named "a separate, much larger research program" (ecosystem scoping doc); per the vision playbook's refusal list, do not start this without a deliberate decision to open that program, and only after its own small-scale statistical-machinery validation step, the same way P1 preceded P2. |
+| 13 | External pre-registration timestamping | 4 | Proposed | Infrastructure, not an experiment; no blocker, just not yet prioritized. |
+| -- | S1-S20, S22 and items 1, 3 (own-effect half), 4 (first half), 5, 6, 8 (P1/P2) | -- | **Closed** | See mission playbook's Closed section for pointers into the reports. |
+
+## 5. Keeping the Three Playbooks in Sync
+
+- **This document** changes with every state transition -- expect
+  commits touching it often, usually alongside a results-folding
+  commit.
+- **`docs/mission_playbook.md`** changes when an item is newly closed,
+  newly opened, or reprioritized between tiers -- less often than this
+  document, roughly once per completed roadmap item.
+- **`docs/vision_playbook.md`** changes only when the project's actual
+  ambition shifts (a new horizon, a refusal added or lifted) -- rarely,
+  and never just because a roadmap item finished.
+
+If a commit touches all three, that is a signal to pause and check
+whether the change is really as large as it looks.
