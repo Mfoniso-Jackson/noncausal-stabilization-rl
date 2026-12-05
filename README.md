@@ -14,6 +14,10 @@ graded by model capacity and by how directly the cue is encoded. See
 [Key Findings](#key-findings) below and `docs/` for the full,
 pre-registered evidence trail.
 
+Continuing this project? Start with `docs/mission_playbook.md` -- the
+mission, the standing methodological discipline, and a prioritized,
+living roadmap of what's actually left to do.
+
 ## Research Question
 
 Under function approximation (and, to a capacity- and
