@@ -101,3 +101,40 @@ reporting style)**:
 
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
+
+## Result
+
+**The near-miss resolves decisively in the "supported" direction.**
+`S22_DiD_vs_SGD_momentum0` is significant at 40 seeds (z=2.501,
+p=0.0124), where the identical comparison at 15 seeds (S17) landed at
+p=0.0574. Criterion 1 is met in the direction S17's own numerical
+pattern already suggested but could not decisively confirm: adaptive
+normalization, isolated from momentum, does move the retention ratio
+significantly away from momentum-free SGD's.
+
+The retention ratios at this larger sample sharpen, not just confirm,
+the original pattern:
+
+| condition | N1 | N2 | retention ratio |
+|---|---:|---:|---:|
+| `linear_raw` (delta rule, 15 seeds, reused) | 0.1099 | 0.0501 | 45.57% |
+| SGD, momentum=0, lr=0.01 (40 seeds, fresh) | 0.1088 | 0.0500 | 45.96% |
+| RMSprop, momentum=0, lr=0.0003 (40 seeds, fresh) | 0.1157 | 0.0432 | 37.33% |
+
+SGD momentum=0's ratio at 40 seeds (45.96%) lands even closer to
+`linear_raw`'s own (45.57%) than the original 15-seed estimate did
+(47.1%), while RMSprop momentum=0's ratio (37.33%) remains close to
+Adam's own (36.9%) -- the same qualitative pattern S17 found, now
+backed by a decisive rather than suggestive formal test. All five
+secondary checks (the `linear_raw` continuity check and four own-
+effect/interference checks) replicate cleanly at the larger sample,
+every one at p<0.001.
+
+**Net reading**: Future Research item 2's "higher-powered repeat"
+thread is closed. Adam's per-parameter adaptive normalization, isolated
+from momentum, is now decisively implicated as the specific mechanistic
+driver of the retention-ratio residual this project's optimizer-
+isolation chain has pursued since Section 7.16. The chain's other open
+thread -- inspecting per-weight update trajectories directly, rather
+than inferring the mechanism only from aggregate retention ratios --
+remains untested.

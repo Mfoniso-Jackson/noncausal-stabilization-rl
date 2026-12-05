@@ -1,0 +1,9 @@
+test,group_a_mean,group_b_mean,stat,p_value,cohens_d,significant
+S22_DiD_vs_SGD_momentum0,0.058788,0.072524,2.500593,0.012399,,True
+S22_DiD_vs_linear_raw,,,5.355843,0.0,,
+sgd_momentum0_N1_own_effect,0.108787,0.035345,14.763216,0.0,3.343209,
+sgd_momentum0_N2_own_effect,0.049999,0.030152,4.035465,0.000126,0.913853,
+rmsprop_momentum0_N1_own_effect,0.115733,0.029023,22.227526,0.0,5.033541,
+rmsprop_momentum0_N2_own_effect,0.043209,0.023409,6.404682,0.0,1.450374,
+sgd_momentum0_interference_N2_vs_N1,0.049999,0.108787,-11.653709,0.0,-2.639044,
+rmsprop_momentum0_interference_N2_vs_N1,0.043209,0.115733,-33.354197,0.0,-7.55323,
