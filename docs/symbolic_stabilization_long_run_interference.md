@@ -120,3 +120,57 @@ test, exactly as Section 7.10 treated it.
 
 Nothing above will change after results are inspected, following the
 same discipline as every prior pre-registration in this project.
+
+## Result
+
+**Neither test is significant; both conditions' long-run behavior
+parallels Section 7.10's own single-symbol finding rather than
+diverging from it.**
+
+**Condition A (linear, N=2, interference-suppressed)**: at episode
+15,000 post-intervention, the decorrelate_0 arm's final
+|proxy_dependence| (0.0045) is not significantly different from the
+naive_0 arm's (0.0036): t=1.704, p=0.0995, holm p=0.1990, Cohen's
+d=0.644. **Criterion 1 is met in the "fully resolves" direction**: the
+N=2 interference-suppressed effect, which is still significant at the
+standard 1,500-episode budget (Sections 7.3/7.5), also decays to the
+naive-control floor given 10x the training, the same resolution Section
+7.10 found for the N=1 case. The effect size (d=0.644) is not
+negligible for a non-significant result at 15 seeds, so this is read as
+"no significant difference detected at this seed count," not as
+decisive proof of exact equivalence -- the same caution this project
+has applied to other near-threshold results (e.g. Section 7.20).
+
+**Condition B (neural, N=2, already-at-floor)**: at episode 15,000, the
+decorrelate_0 arm's final |proxy_dependence| (0.0024) is not
+significantly different from naive_0's (0.0022): t=0.222, p=0.8262,
+holm p=0.8262, Cohen's d=0.084. **Criterion 1 is met in the "no change"
+direction, decisively**: unlike Condition A, this result has a
+negligible effect size, not merely a non-significant one -- "already at
+the floor" at the standard 1,500-episode budget (Section 7.11) remains
+the final word given 10x more training. The short-budget illusion
+Section 7.10 found for the N=1 linear case (a seemingly-stable short-run
+read that turned out to be an unresolved transient) does not recur
+here: there was no concealed slow-building effect for this architecture
+at this budget.
+
+**Both conditions replicate Section 7.10's secondary CDS finding.**
+`extinction_half_life` remains censored for all 15/15 seeds in both
+conditions -- but, exactly as in Section 7.10, not because CDS decays
+too slowly. Mean CDS rises away from its acquisition-end baseline in
+both conditions (linear: 0.709 to a 0.79 plateau by roughly episode
+7,500; neural: 0.711 to a similar 0.79 plateau on a similar timescale)
+and never approaches it from either direction. This extends, rather
+than merely repeats, Section 7.10's own illustration of why this
+project does not rely on CDS as a persistence metric: the same
+non-monotonic pattern recurs with a second symbol present and with a
+different architecture, not just in the single-symbol linear case it
+was first observed in.
+
+**Net reading**: the long-run resolution dynamic Section 7.10
+established for the single-symbol case extends cleanly to the
+interference-suppressed case (Condition A), and the "already at the
+floor" reading of `neural_raw`'s N=2 result (Section 7.11) is confirmed
+rather than overturned by 10x more training (Condition B). Future
+Research item 6 is answered for both halves of its question: more
+training does not reveal anything further in either case tested here.
