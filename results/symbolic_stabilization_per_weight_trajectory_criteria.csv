@@ -1,0 +1,4 @@
+block,sgd_retained_mean,rmsprop_retained_mean,t_stat,p_value,holm_adjusted_p,cohens_d,has_effect
+5,1.017945,0.99069,-5.264261,2e-06,2e-06,-1.382462,True
+15,0.994459,0.856898,-15.184228,0.0,0.0,-3.987572,True
+30,0.867125,0.549841,-22.317591,0.0,0.0,-5.860885,True
