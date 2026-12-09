@@ -162,15 +162,10 @@ Nothing is currently queued at this tier.
    lower with a real companion present (0.162) than with a dummy one
    (0.292) or none at all (0.340). A new, purpose-built pilot could test
    this directly rather than treat it as a byproduct.
-5. **Extend the mechanistic model** (`docs/symbolic_stabilization_mechanistic_model.md`,
-   Future Research item 7). The shared-capacity model fits the axis it
-   was built from but fails both held-out predictions. A
-   role-asymmetric salience term (target vs. competitor) and a separate
-   uncertainty mechanism are the two specific, named gaps.
-6. **A joint capacity x representation x intervention sweep**
+5. **A joint capacity x representation x intervention sweep**
    (`docs/research_report.md` Section 13.2 item 3), replacing the
    current set of largely independent one-axis sweeps.
-7. **Empirically confirm the hidden-stochastic-reward-variable
+6. **Empirically confirm the hidden-stochastic-reward-variable
    explanation** for Family C's genuine nulls (Section 13.2 item 4) by
    directly reconstructing `spurious_correlation_experiment.py`/
    `temporal_distractor_experiment.py` with the variable added, rather
@@ -242,6 +237,15 @@ Nothing is currently queued at this tier.
   exploration-schedule artifact with its own significance test; the
   same corrected baseline also revealed a real, previously-masked own
   effect at v=0.95 (Section 7.7).
+- Mechanistic model extension (item 7's remaining half; Section 7.29,
+  S25, `docs/symbolic_stabilization_mechanistic_model_extension.md`) --
+  a role-asymmetric competitor-discount weight only partially closes
+  the target-validity held-out gap (1/3 points; fitted weight approx 1,
+  not the fix), while an uncertainty multiplier closes its gap cleanly
+  (1.5% error on a fresh held-out point). Item 7 is closed in the
+  "one gap resolved, one narrowed but not resolved" sense -- a more
+  structured (non-scalar) role-asymmetry account remains open if
+  pursued further, but is not queued in any tier below.
 - Population endogenous-validity pilots P1 and P2 (item 8's "tractable
   first step"; `docs/research_report.md` Section 13.1 "Update" and
   follow-up paragraphs) -- the concrete equilibrium-validity lead is

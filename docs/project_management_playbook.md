@@ -110,7 +110,7 @@ or blocker changes, not on every touch.
 | 2 | PPO capacity-sweep seed top-up (widths 16/64 only -- main comparison already resolved to a null at n=30) | 1 | **Closed** | Done, `docs/cue_validity_ppo_capacity_sweep_topup.md`. Apparent non-monotonic shape did not replicate; converges with the main comparison's null. |
 | 3 | Formalize `neural_interaction_only` diagnosis as a pre-registered test (direction already diagnosed as an exploration-schedule artifact; needs its own significance test) | 1 | **Closed** | Done, `docs/cue_validity_grid_interaction_exploration_matched.md`. Confirmed, plus an unexpected new own-effect at v=0.95 the old baseline had masked. |
 | 4 | Population pilot follow-up on equilibrium-validity lead | 2 | Proposed | Needs a new, purpose-built pilot design, not just more seeds on P1/P2. |
-| 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | Proposed | Model-design work, not a new environment or agent. |
+| 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | **Closed** | Done, Section 7.29 (S25). Uncertainty term supported (1.5% held-out error); role-asymmetry weight only partially closes the gap (1/3 held-out points; fitted weight approx 1, not the fix). One of two named gaps resolved. |
 | 6 | Sweep more target-validity levels | 2 | **Closed** | Done, Section 7.28 (S24). Cleanly monotonic across all 3 consecutive pairs, all significant after correction. |
 | 7 | Joint capacity x representation x intervention sweep | 2 | Proposed | Replaces several one-axis sweeps with one factorial design. |
 | 8 | Hidden-stochastic-reward-variable reconstruction (Family C) | 2 | Proposed | Confirms a design-level argument empirically. |

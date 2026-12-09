@@ -1,0 +1,14 @@
+item,value
+s_fit,0.9192650423687639
+w_fit,1.0248087787908151
+gamma_fit,2.260112445599536
+eta_fit,0.15969673109272195
+target_validity_0.5_rel_error,0.5037939049592076
+target_validity_0.5_supported,False
+target_validity_0.65_rel_error,0.2824440688284586
+target_validity_0.65_supported,False
+target_validity_0.8_rel_error,0.11541029303322765
+target_validity_0.8_supported,True
+role_asymmetry_verdict,PARTIALLY SUPPORTED
+noise03_rel_error,0.014796696669569844
+noise_extension_supported,True
