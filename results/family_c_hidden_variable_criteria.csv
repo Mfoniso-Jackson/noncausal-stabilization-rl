@@ -1,0 +1,7 @@
+metric,validity,pretrained_mean,naive_mean,t_stat,p_value,cohens_d
+state_value_proxy_dependence,0.0,0.008062,-0.008448,1.391679,0.165058,0.161236
+state_value_proxy_dependence,0.5,0.021618,-0.008448,2.534126,0.011785,0.293596
+state_value_proxy_dependence,0.95,0.019793,-0.008448,2.382879,0.017805,0.276073
+spurious_Q_advantage,0.0,0.01059,-0.03263,1.999347,0.046479,0.231638
+spurious_Q_advantage,0.5,-0.005067,-0.03263,1.332379,0.183754,0.154365
+spurious_Q_advantage,0.95,-0.015951,-0.03263,0.830366,0.406997,0.096204

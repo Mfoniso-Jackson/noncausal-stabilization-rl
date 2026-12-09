@@ -112,8 +112,8 @@ or blocker changes, not on every touch.
 | 4 | Population pilot follow-up on equilibrium-validity lead | 2 | Proposed | Needs a new, purpose-built pilot design, not just more seeds on P1/P2. |
 | 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | **Closed** | Done, Section 7.29 (S25). Uncertainty term supported (1.5% held-out error); role-asymmetry weight only partially closes the gap (1/3 held-out points; fitted weight approx 1, not the fix). One of two named gaps resolved. |
 | 6 | Sweep more target-validity levels | 2 | **Closed** | Done, Section 7.28 (S24). Cleanly monotonic across all 3 consecutive pairs, all significant after correction. |
-| 7 | Joint capacity x representation x intervention sweep | 2 | Proposed | Replaces several one-axis sweeps with one factorial design. |
-| 8 | Hidden-stochastic-reward-variable reconstruction (Family C) | 2 | Proposed | Confirms a design-level argument empirically. |
+| 7 | Joint capacity x representation x intervention sweep | 2 | **Closed** | Done, Section 7.10. Does not generalize as a single property: reverses sign for `neural_raw` x `reverse`; reveals a capacity-dependent floor for `neural_interaction_only` x `decorrelate`. |
+| 8 | Hidden-stochastic-reward-variable reconstruction (Family C) | 2 | **Closed** | Done, Section 7.11. Confirms the diagnosis once the metric is corrected (state-value, not within-state action-value); `temporal_distractor` scoped out for a stated structural reason. |
 | 9 | Capacity-sharing on an on-policy algorithm with a real single-symbol baseline | 3 | Proposed, **blocked** | Blocked until a non-null on-policy single-symbol baseline exists; PPO itself does not provide one (Section 7.21). |
 | 10 | A third, structurally distinct environment | 3 | Proposed | New environment-family infrastructure. |
 | 11 | Systematic PPO hyperparameter sweep | 3 | Proposed | Independent of #9; does not require #9 to be unblocked first. |

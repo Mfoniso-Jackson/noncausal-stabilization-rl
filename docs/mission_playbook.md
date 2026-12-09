@@ -162,14 +162,6 @@ Nothing is currently queued at this tier.
    lower with a real companion present (0.162) than with a dummy one
    (0.292) or none at all (0.340). A new, purpose-built pilot could test
    this directly rather than treat it as a byproduct.
-5. **A joint capacity x representation x intervention sweep**
-   (`docs/research_report.md` Section 13.2 item 3), replacing the
-   current set of largely independent one-axis sweeps.
-6. **Empirically confirm the hidden-stochastic-reward-variable
-   explanation** for Family C's genuine nulls (Section 13.2 item 4) by
-   directly reconstructing `spurious_correlation_experiment.py`/
-   `temporal_distractor_experiment.py` with the variable added, rather
-   than resting on the design-level argument alone.
 
 ### Tier 3 -- bigger investment; new infrastructure or validation needed before the real question is even testable
 
@@ -206,6 +198,19 @@ Nothing is currently queued at this tier.
 
 ### Closed (for reference -- do not re-open without a specific new reason)
 
+- Joint capacity x representation x intervention sweep
+  (`docs/research_report.md` Section 13.2 item 3; Section 7.10) --
+  the established capacity dose-response does not generalize as a
+  single architecture-wide property: it reverses sign for
+  `neural_raw` x `reverse` and reveals a capacity-dependent floor for
+  `neural_interaction_only` x `decorrelate` that a single default
+  width could not show.
+- Family C hidden-stochastic-reward-variable reconstruction
+  (`docs/research_report.md` Section 13.2 item 4; Section 7.11) --
+  `spurious_correlation_experiment.py`'s reconstruction confirms the
+  diagnosis once the metric is corrected (state-value, not within-
+  state action-value comparison); `temporal_distractor_experiment.py`'s
+  reconstruction was scoped out for a stated structural reason.
 - Dose-response extension to N=6/N=7 and exponent stability (item 1,
   Section 7.19).
 - Architecture generalization to PPO at N=1/N=2 (item 3's own-effect
