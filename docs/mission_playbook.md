@@ -149,32 +149,8 @@ of backlog.
 
 ### Tier 1 -- cheap, reuses already-validated machinery, no new methodological risk
 
-1. **Per-weight update trajectory inspection** (`docs/symbolic_stabilization_report.md`
-   Future Research item 2). The optimizer-isolation chain now
-   decisively implicates Adam's adaptive normalization over momentum
-   (Section 7.26), but only via aggregate retention ratios. Directly
-   inspecting per-weight updates during the post-intervention phase
-   (Adam vs. SGD, on the decorrelated symbol's weights specifically)
-   would confirm the mechanism at a finer grain than this chain has
-   gone to so far.
-2. **PPO capacity-sweep seed top-up** (`README.md` Open Items;
-   `docs/research_report.md` Section 13.2 item 1). The main
-   persistence-comparison top-up is already done and resolved to a null
-   at n=30. What remains is narrower: the capacity sweep (widths 16/64)
-   was left at n=15 and its sign-reversal at width 64 (d=-0.29/-0.13) is
-   reported as underpowered, not negative -- the report itself
-   deprioritizes this (a sweep around an effect that didn't survive is
-   lower priority than it first appeared), but it is still open. Same
-   fix as Discipline item 5 -- rerun fresh at a higher seed count.
-3. **Formalize the `neural_interaction_only` diagnosis into a
-   pre-registered test** (`README.md` Open Items,
-   `docs/cue_validity_grid_neural_reversal_interaction.md`). The
-   reversed-direction result at v=0.5 is already diagnosed: a direct
-   diagnostic rerun matching the naive arm's exploration schedule to the
-   decorrelate arm's roughly halved its variance and mean magnitude,
-   bringing it back to decorrelate's own floor. What remains is turning
-   that single diagnostic run into a proper pre-registered comparison
-   with its own significance test.
+All three items originally listed here are closed; see Closed, below.
+Nothing is currently queued at this tier.
 
 ### Tier 2 -- moderate novelty, clear next step, builds directly on a validated result
 
@@ -251,9 +227,23 @@ of backlog.
   5, Section 7.23).
 - Long-run extinction extended to the interference-suppressed case and
   the full-extinction architecture (item 6, Section 7.25).
-- Higher-powered RMSprop isolation repeat (item 2's own half; Section
-  7.26) -- the per-weight-trajectory half is still open (Tier 1, #1
-  above).
+- Higher-powered RMSprop isolation repeat (item 2's aggregate half;
+  Section 7.26) and the per-weight update trajectory inspection (item
+  2's remaining half, Section 7.27, S23) -- Future Research item 2 is
+  now fully closed, confirmed from the aggregate endpoint down to the
+  per-weight trajectory itself.
+- PPO capacity-sweep seed top-up, widths 16/64 (`README.md` Open
+  Items, `docs/research_report.md` Section 13.2 item 1,
+  `docs/cue_validity_ppo_capacity_sweep_topup.md`) -- the apparent
+  non-monotonic capacity curve at n=15 did not replicate at n=30;
+  converges with the main comparison's own null.
+- `neural_interaction_only` exploration-matched confirmation
+  (`README.md` Open Items,
+  `docs/cue_validity_grid_interaction_exploration_matched.md`) -- the
+  reversed-direction result at v=0.5 is confirmed as a naive-arm
+  exploration-schedule artifact with its own significance test; the
+  same corrected baseline also revealed a real, previously-masked own
+  effect at v=0.95 (Section 7.7).
 - Population endogenous-validity pilots P1 and P2 (item 8's "tractable
   first step"; `docs/research_report.md` Section 13.1 "Update" and
   follow-up paragraphs) -- the concrete equilibrium-validity lead is
