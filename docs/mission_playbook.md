@@ -157,16 +157,24 @@ of backlog.
    (Adam vs. SGD, on the decorrelated symbol's weights specifically)
    would confirm the mechanism at a finer grain than this chain has
    gone to so far.
-2. **PPO seed top-up** (`README.md` Open Items; `docs/research_report.md`
-   Section 13.2 item 1). PPO's persistence effect (d 0.3-0.5) and its
-   capacity-sweep sign reversal are both reported as underpowered at 15
-   seeds, not negative. This is the same fix as Discipline item 5 --
-   rerun fresh at a higher seed count.
-3. **Diagnose `neural_interaction_only`'s reversed-direction result**
-   in the grid environment at v=0.5 (`README.md` Open Items,
-   `docs/cue_validity_grid_neural_reversal_interaction.md`). Significant
-   but wrong-signed; does not affect the coordinate-dependence
-   conclusion it sits inside, but is not explained.
+2. **PPO capacity-sweep seed top-up** (`README.md` Open Items;
+   `docs/research_report.md` Section 13.2 item 1). The main
+   persistence-comparison top-up is already done and resolved to a null
+   at n=30. What remains is narrower: the capacity sweep (widths 16/64)
+   was left at n=15 and its sign-reversal at width 64 (d=-0.29/-0.13) is
+   reported as underpowered, not negative -- the report itself
+   deprioritizes this (a sweep around an effect that didn't survive is
+   lower priority than it first appeared), but it is still open. Same
+   fix as Discipline item 5 -- rerun fresh at a higher seed count.
+3. **Formalize the `neural_interaction_only` diagnosis into a
+   pre-registered test** (`README.md` Open Items,
+   `docs/cue_validity_grid_neural_reversal_interaction.md`). The
+   reversed-direction result at v=0.5 is already diagnosed: a direct
+   diagnostic rerun matching the naive arm's exploration schedule to the
+   decorrelate arm's roughly halved its variance and mean magnitude,
+   bringing it back to decorrelate's own floor. What remains is turning
+   that single diagnostic run into a proper pre-registered comparison
+   with its own significance test.
 
 ### Tier 2 -- moderate novelty, clear next step, builds directly on a validated result
 

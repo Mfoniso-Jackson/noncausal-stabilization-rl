@@ -217,18 +217,22 @@ larger model would need, whatever the model class.
 
 ## Open Items
 
-- A larger-seed PPO rerun: with the budget and naive-control confounds
-  fixed (`docs/cue_validity_ppo.md`), PPO shows a small,
-  direction-consistent-with-persistence effect (Cohen's d 0.3–0.5 at the
-  default width) that 15 seeds cannot resolve from noise. A capacity
-  sweep (`docs/cue_validity_ppo_capacity_sweep.md`) found this is not a
-  monotonic capacity curve like DQN's — effect size peaks at the default
-  width and reverses sign at a wider network, plausibly a
-  capacity-dependent entropy-collapse-speed effect, but 15 seeds per
-  width cannot distinguish that from noise. A seed top-up (the standard
-  escalation used elsewhere in this lineage) would settle both.
+- PPO's main persistence comparison has already been topped up to n=30
+  and resolved to a clean null (`docs/cue_validity_ppo_seed_topup...`,
+  d=0.075/0.305) — this part is done. What is still open is narrower:
+  PPO's *capacity sweep* (widths 16/64, `docs/cue_validity_ppo_capacity_sweep.md`)
+  was left at n=15 once the main comparison resolved to a null, since a
+  sweep around an effect that itself did not survive is lower priority
+  than it first appeared. A seed top-up there (n=15→n=30, same escalation
+  pattern used elsewhere in this lineage) would settle it, but is
+  explicitly deprioritized by the report itself.
 - `neural_interaction_only`'s own decorrelate-vs-naive effect in the grid
-  environment shows an unexplained reversed direction at v=0.5 (naive >
-  decorrelate, significant but wrong-signed) — the coordinate-dependence
-  conclusion there is unaffected, but this specific result is not
-  diagnosed (`docs/cue_validity_grid_neural_reversal_interaction.md`).
+  environment, which showed an unexplained reversed direction at v=0.5
+  (naive > decorrelate, significant but wrong-signed), has already been
+  diagnosed: a direct diagnostic rerun matching the naive arm's
+  exploration schedule to the decorrelate arm's roughly halved its
+  variance and mean magnitude, bringing it in line with decorrelate's own
+  floor (`docs/cue_validity_grid_neural_reversal_interaction.md`'s second
+  addendum). What remains open is formalizing this into a proper
+  pre-registered comparison with its own significance test, rather than
+  the single diagnostic run that exists today.

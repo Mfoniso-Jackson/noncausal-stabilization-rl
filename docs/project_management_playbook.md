@@ -107,8 +107,8 @@ or blocker changes, not on every touch.
 | # | Item | Tier | State | Notes |
 |---|---|---|---|---|
 | 1 | Per-weight update trajectory inspection (Adam vs. SGD) | 1 | Proposed | Independent of #2, #3 -- candidate for parallel batching (Section 2.5). |
-| 2 | PPO seed top-up | 1 | Proposed | Mechanical: rerun existing pipeline at more seeds, same pattern as S20/S22. |
-| 3 | Diagnose `neural_interaction_only` reversed-direction result | 1 | Proposed | Scoped diagnostic; does not affect the conclusion it sits inside. |
+| 2 | PPO capacity-sweep seed top-up (widths 16/64 only -- main comparison already resolved to a null at n=30) | 1 | Proposed | Mechanical: rerun existing pipeline at more seeds, same pattern as S20/S22. Report itself deprioritizes this (sweep around an effect that didn't survive). |
+| 3 | Formalize `neural_interaction_only` diagnosis as a pre-registered test (direction already diagnosed as an exploration-schedule artifact; needs its own significance test) | 1 | Proposed | Scoped confirmatory experiment; does not affect the conclusion it sits inside. |
 | 4 | Population pilot follow-up on equilibrium-validity lead | 2 | Proposed | Needs a new, purpose-built pilot design, not just more seeds on P1/P2. |
 | 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | Proposed | Model-design work, not a new environment or agent. |
 | 6 | Sweep more target-validity levels | 2 | Proposed | Extends Section 7.22's two-point check. |
