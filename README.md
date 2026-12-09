@@ -217,15 +217,14 @@ larger model would need, whatever the model class.
 
 ## Open Items
 
-- PPO's main persistence comparison has already been topped up to n=30
-  and resolved to a clean null (`docs/cue_validity_ppo_seed_topup...`,
-  d=0.075/0.305) — this part is done. What is still open is narrower:
-  PPO's *capacity sweep* (widths 16/64, `docs/cue_validity_ppo_capacity_sweep.md`)
-  was left at n=15 once the main comparison resolved to a null, since a
-  sweep around an effect that itself did not survive is lower priority
-  than it first appeared. A seed top-up there (n=15→n=30, same escalation
-  pattern used elsewhere in this lineage) would settle it, but is
-  explicitly deprioritized by the report itself.
+- PPO's main persistence comparison and its capacity sweep (widths
+  16/64) have both now been topped up to n=30 and both resolved to
+  clean nulls (`docs/cue_validity_ppo_seed_topup...`, d=0.075/0.305;
+  `docs/cue_validity_ppo_capacity_sweep_topup.md`, no width significant
+  after correction). The capacity sweep's apparent non-monotonic shape
+  at n=15 (weak at width 16, peaking at 32, reversing at 64) did not
+  replicate — it was small-sample noise, converging with the default
+  width's own null. This item is fully resolved.
 - `neural_interaction_only`'s own decorrelate-vs-naive effect in the grid
   environment, which showed an unexplained reversed direction at v=0.5
   (naive > decorrelate, significant but wrong-signed), is now fully
