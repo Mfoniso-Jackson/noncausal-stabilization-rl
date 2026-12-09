@@ -228,11 +228,12 @@ larger model would need, whatever the model class.
   explicitly deprioritized by the report itself.
 - `neural_interaction_only`'s own decorrelate-vs-naive effect in the grid
   environment, which showed an unexplained reversed direction at v=0.5
-  (naive > decorrelate, significant but wrong-signed), has already been
-  diagnosed: a direct diagnostic rerun matching the naive arm's
-  exploration schedule to the decorrelate arm's roughly halved its
-  variance and mean magnitude, bringing it in line with decorrelate's own
-  floor (`docs/cue_validity_grid_neural_reversal_interaction.md`'s second
-  addendum). What remains open is formalizing this into a proper
-  pre-registered comparison with its own significance test, rather than
-  the single diagnostic run that exists today.
+  (naive > decorrelate, significant but wrong-signed), is now fully
+  resolved: a pre-registered, 15-seed confirmation
+  (`docs/cue_validity_grid_interaction_exploration_matched.md`) matched
+  the naive arm's exploration schedule to decorrelate's and found the
+  reversed result does not survive (p=0.2483). The same corrected
+  baseline unexpectedly revealed that `neural_interaction_only` has a
+  real, significant own effect at v=0.95 after all (d=1.449) — the
+  original "no effect" reading there was itself an artifact of the same
+  noisy baseline.

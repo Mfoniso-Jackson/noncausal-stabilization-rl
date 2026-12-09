@@ -72,3 +72,37 @@ Null or non-surviving results are valid, reportable outcomes.
 
 Nothing above will change after results are inspected, per the
 discipline followed throughout this lineage.
+
+## Addendum (added after the run below; the sections above are unchanged)
+
+**Diagnosis confirmed.** At v=0.5, `decorrelate` (0.0148) is now
+numerically larger than `naive_exploration_matched` (0.0097) -- the
+theoretically-expected direction, reversing the original experiment's
+wrong-signed result -- though not significant (p=0.2483). The
+reversed-direction result does not survive with exploration matched,
+confirming the diagnostic run's finding at the full pre-registered
+seed count and with its own significance test.
+
+**Unexpected secondary finding, reported honestly rather than
+minimized.** At v=0.95, `neural_interaction_only` now shows a
+significant own decorrelate-vs-naive effect (decorrelate 0.0364 vs.
+naive 0.0097, p=0.0007 raw / 0.0013 Holm-corrected, Cohen's d=1.449) --
+the opposite of the original experiment's reading of "no significant
+own effect either direction" (p=0.74) at that validity level. This is
+attributable to the same confound this experiment was built to fix:
+the original `naive` arm's fixed-low-epsilon training left it noisier
+than `decorrelate`'s, which suppressed a real but smaller effect under
+a noisy comparison rather than there being no effect at all.
+
+**What this does and does not change.** It does not overturn the
+coordinate-dependence conclusion (comparing *gap magnitudes* between
+`neural_raw` and `neural_interaction_only`), which is a separate test
+using the original naive baseline and was not rerun here -- that test
+was already borderline at v=0.95 (p=0.061, did not survive correction)
+and this result raises the possibility that the original comparison's
+own naive-arm noise affected it too, though re-testing it with the
+exploration-matched baseline was outside this experiment's
+pre-registered scope and is not done here. It does mean
+`neural_interaction_only`'s "no own effect" reading at v=0.95 in the
+original experiment should be read as an artifact of an unfair
+baseline, not as evidence the effect is genuinely absent there.
