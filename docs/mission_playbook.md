@@ -154,14 +154,8 @@ Nothing is currently queued at this tier.
 
 ### Tier 2 -- moderate novelty, clear next step, builds directly on a validated result
 
-4. **A targeted follow-up on the population pilots' one concrete lead**
-   (`docs/symbolic_stabilization_report.md` Future Research item 8).
-   P1/P2 both found a clean null on their primary (self-produced vs.
-   exogenous) comparison, but a specific, unexplained descriptive
-   pattern survived: the feedback loop's own equilibrium validity is
-   lower with a real companion present (0.162) than with a dummy one
-   (0.292) or none at all (0.340). A new, purpose-built pilot could test
-   this directly rather than treat it as a byproduct.
+(Tier 2 is currently empty -- its last item, the population pilots'
+equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 ### Tier 3 -- bigger investment; new infrastructure or validation needed before the real question is even testable
 
@@ -253,6 +247,15 @@ Nothing is currently queued at this tier.
   pursued further, but is not queued in any tier below.
 - Population endogenous-validity pilots P1 and P2 (item 8's "tractable
   first step"; `docs/research_report.md` Section 13.1 "Update" and
-  follow-up paragraphs) -- the concrete equilibrium-validity lead is
-  still open (Tier 2, #4 above), and the full ecosystem-scale claim is
-  still open (Tier 3, #12 above).
+  follow-up paragraphs) -- the full ecosystem-scale claim is still open
+  (Tier 3, #12 above).
+- Population equilibrium-validity dose-response, P3 (item 8's
+  "targeted follow-up on the one concrete lead";
+  `docs/symbolic_stabilization_population_equilibrium_validity_dose_response.md`) --
+  P1/P2's incidental two-point observation (equilibrium validity lower
+  with a real companion than a dummy or none) is confirmed, with fresh
+  data and a new intermediate companion point, as a clean, decisive,
+  monotonic dose-response: all three consecutive pairs decline and
+  survive Holm correction (d=5.1, 8.3, 12.9), and the equilibrium
+  itself grows tighter, not just lower, as the companion becomes more
+  informative.
