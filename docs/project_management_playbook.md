@@ -111,7 +111,7 @@ or blocker changes, not on every touch.
 | 3 | Formalize `neural_interaction_only` diagnosis as a pre-registered test (direction already diagnosed as an exploration-schedule artifact; needs its own significance test) | 1 | **Closed** | Done, `docs/cue_validity_grid_interaction_exploration_matched.md`. Confirmed, plus an unexpected new own-effect at v=0.95 the old baseline had masked. |
 | 4 | Population pilot follow-up on equilibrium-validity lead | 2 | Proposed | Needs a new, purpose-built pilot design, not just more seeds on P1/P2. |
 | 5 | Extend mechanistic model (role-asymmetric salience + uncertainty term) | 2 | Proposed | Model-design work, not a new environment or agent. |
-| 6 | Sweep more target-validity levels | 2 | Proposed | Extends Section 7.22's two-point check. |
+| 6 | Sweep more target-validity levels | 2 | **Closed** | Done, Section 7.28 (S24). Cleanly monotonic across all 3 consecutive pairs, all significant after correction. |
 | 7 | Joint capacity x representation x intervention sweep | 2 | Proposed | Replaces several one-axis sweeps with one factorial design. |
 | 8 | Hidden-stochastic-reward-variable reconstruction (Family C) | 2 | Proposed | Confirms a design-level argument empirically. |
 | 9 | Capacity-sharing on an on-policy algorithm with a real single-symbol baseline | 3 | Proposed, **blocked** | Blocked until a non-null on-policy single-symbol baseline exists; PPO itself does not provide one (Section 7.21). |

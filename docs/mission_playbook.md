@@ -167,13 +167,10 @@ Nothing is currently queued at this tier.
    was built from but fails both held-out predictions. A
    role-asymmetric salience term (target vs. competitor) and a separate
    uncertainty mechanism are the two specific, named gaps.
-6. **Sweep more target-validity levels** (Future Research item 4).
-   Only 0.5 and 0.95 have been tested; whether the proportional-cost
-   relationship is monotonic across more values is open.
-7. **A joint capacity x representation x intervention sweep**
+6. **A joint capacity x representation x intervention sweep**
    (`docs/research_report.md` Section 13.2 item 3), replacing the
    current set of largely independent one-axis sweeps.
-8. **Empirically confirm the hidden-stochastic-reward-variable
+7. **Empirically confirm the hidden-stochastic-reward-variable
    explanation** for Family C's genuine nulls (Section 13.2 item 4) by
    directly reconstructing `spurious_correlation_experiment.py`/
    `temporal_distractor_experiment.py` with the variable added, rather
@@ -220,9 +217,10 @@ Nothing is currently queued at this tier.
   half; Section 7.21) -- closed in the "inapplicable, not informative"
   sense; the *different*-algorithm version of item 3 is still open
   (Tier 3, #9 above).
-- Target-validity's effect on interference magnitude at two levels
-  (item 4's first half; Section 7.22) -- monotonicity across more
-  levels is still open (Tier 2, #6 above).
+- Target-validity's effect on interference magnitude, at two levels
+  (item 4's first half; Section 7.22) and then confirmed monotonic
+  across two added interior points (item 4's remaining half; Section
+  7.28, S24) -- item 4 is now fully closed.
 - Proportional interference under uncertainty, properly powered (item
   5, Section 7.23).
 - Long-run extinction extended to the interference-suppressed case and
