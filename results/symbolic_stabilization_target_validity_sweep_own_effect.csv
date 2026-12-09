@@ -1,0 +1,3 @@
+target_validity,decorrelate_mean,naive_mean,t_stat,p_value,cohens_d
+0.65,0.029151,0.003525,28.30103,0.0,10.696739
+0.8,0.038534,0.003525,37.863755,0.0,14.311096
