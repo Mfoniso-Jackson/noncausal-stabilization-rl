@@ -163,7 +163,10 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    actually shows a real single-symbol effect** (Future Research item
    3). PPO's own single-symbol null makes the multi-symbol question
    inapplicable, not negative -- a different algorithm or tuning with a
-   real baseline effect is needed first.
+   real baseline effect is needed first. The entropy-coefficient sweep
+   below (item 11) ruled out one specific candidate fix; still blocked
+   on learning rate, clip range, or GAE lambda producing one, or on a
+   different algorithm entirely.
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
@@ -171,7 +174,8 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 11. **A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
-    already tested.
+    already tested. Entropy coefficient done (see Closed below); learning
+    rate, clip range, and GAE lambda remain open.
 12. **The true population/ecosystem-scale claim.** Both single-agent
     reports' original motivating question -- emergence among
     potentially billions of interacting agents -- remains untested
@@ -259,3 +263,13 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   survive Holm correction (d=5.1, 8.3, 12.9), and the equilibrium
   itself grows tighter, not just lower, as the companion becomes more
   informative.
+- PPO entropy-coefficient sweep, the entropy-coefficient slice of item
+  11/Section 13.2 item 5 (`docs/cue_validity_ppo_entropy_coefficient_sweep.md`,
+  `docs/research_report.md` Section 7.12) -- raising entropy_coef (0.05,
+  0.1) genuinely prevents the entropy collapse Section 7.9 diagnosed
+  (confirmed by the final-entropy diagnostic), but this does not produce
+  a working single-symbol baseline: none of 4 cells survive Holm
+  correction, because the entropy bonus resists collapse identically in
+  both arms rather than selectively where the cue is informative. This
+  specific hyperparameter is ruled out; item 11 and item 9 both remain
+  open on learning rate, clip range, and GAE lambda.
