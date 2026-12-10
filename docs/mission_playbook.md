@@ -162,39 +162,44 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 9. **Capacity-sharing interference on an on-policy algorithm that
    actually shows a real single-symbol effect** (Future Research item
    3). **Attempted: `docs/symbolic_stabilization_report.md` Sections
-   7.30-7.33, testing S26, its padded-shape-control follow-up, an N=3
-   extension, and a per-weight trajectory inspection.** With the
-   confirmed `gae_lambda=0.0` baseline (Section 7.16) applied to the
-   multi-symbol design, N1 replicates cleanly and N2/N3 are also
-   significant -- but the interference comparison moves in an
-   unprecedented *growing*, not shrinking, direction (N=1: 0.0091,
-   N=2: 0.0322, N=3: 0.0574), a pattern no other tested architecture
-   shows. Initially flagged as likely a measurement-scale artifact, a
-   padded shape control (`cue_validities=[0.95, 0.0]`, mirroring
-   Section 7.3) **reversed that flag**: shape explains only a
-   minority of each arm's inflation (10.7% decorrelate, 32.0% naive);
-   the majority (89.3%, 68.0%) requires the companion to be genuinely
-   informative -- the same minority-shape/majority-genuine structure
-   every prior shape decomposition in this report found, just in the
-   opposite (growing, not shrinking) direction. **A further N=3
-   extension confirms this is a genuine, continuing three-point
-   dose-response** (both tests significant, holm p=0.0282/0.000038),
-   not an isolated N=2 anomaly, decelerating proportionally (3.54x
-   then 1.79x) but not absolutely. **The "is this real" question is
-   resolved: yes, substantially genuine and dose-graded, not
-   primarily shape.** A per-weight trajectory inspection (adapting
-   S23's instrumentation to PPO's hidden layer) then tested *how*:
-   comparing N=1 vs. N=3's decorrelated-symbol weight-column
-   trajectory through intervention found **no significant
-   localization** to this one weight (holm p=0.616/0.616/0.417 across
-   checkpoints 5/15/30), though the effect size grows monotonically
-   (d=0.206 to 0.394) -- the growth runs through some other channel
-   (plausibly the actor head or hidden-layer interactions with the
-   companion symbols' own weights), not this specific probe. The
+   7.30-7.34, testing S26, its padded-shape-control follow-up, an N=3
+   extension, a per-weight trajectory inspection, and a hidden-layer/
+   actor-head locus test.** With the confirmed `gae_lambda=0.0`
+   baseline (Section 7.16) applied to the multi-symbol design, N1
+   replicates cleanly and N2/N3 are also significant -- but the
+   interference comparison moves in an unprecedented *growing*, not
+   shrinking, direction (N=1: 0.0091, N=2: 0.0322, N=3: 0.0574), a
+   pattern no other tested architecture shows. Initially flagged as
+   likely a measurement-scale artifact, a padded shape control
+   (`cue_validities=[0.95, 0.0]`, mirroring Section 7.3) **reversed
+   that flag**: shape explains only a minority of each arm's
+   inflation (10.7% decorrelate, 32.0% naive); the majority (89.3%,
+   68.0%) requires the companion to be genuinely informative -- the
+   same minority-shape/majority-genuine structure every prior shape
+   decomposition in this report found, just in the opposite
+   (growing, not shrinking) direction. **A further N=3 extension
+   confirms this is a genuine, continuing three-point dose-response**
+   (both tests significant, holm p=0.0282/0.000038), not an isolated
+   N=2 anomaly, decelerating proportionally (3.54x then 1.79x) but not
+   absolutely. **The "is this real" question is resolved: yes,
+   substantially genuine and dose-graded, not primarily shape.** Two
+   further probes then tested *how*: a per-weight trajectory
+   inspection (adapting S23's instrumentation to PPO's hidden layer)
+   found **no significant localization** to the input weight column
+   (holm p=0.616/0.616/0.417 across checkpoints 5/15/30, though d
+   grows 0.206 to 0.394), and a follow-up splitting hidden-layer
+   amplification from actor-head weighting found **neither locus
+   supports the hypothesis** -- the hidden-delta family is entirely
+   non-significant, and the actor-head family is significant at block
+   30 (holm p=0.0098) but in the *opposite* direction (N=1 grows more
+   than N=3). Three consecutive probes (input weight, hidden
+   activation, actor-head weight) now rule out "some component's
+   magnitude grows bigger at higher N" as the explanation. The
    "why" question -- what makes this one PPO configuration show
    genuine facilitation where every other tested architecture and
-   hyperparameter shows genuine interference -- remains open for a
-   future, dedicated mechanistic investigation, not yet pre-registered.
+   hyperparameter shows genuine interference -- remains open, now
+   pointing toward directional/alignment effects, the critic head, or
+   advantage-normalization dynamics, not yet pre-registered.
 
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
@@ -378,5 +383,18 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   is a genuine negative result at this specific probe, not evidence
   against the already-confirmed effect; it points toward the actor
   head or hidden-layer interactions with the companion symbols' own
-  weights as the next diagnostic. **Item 9's "why" question remains
-  open, not yet pre-registered.**
+  weights as the next diagnostic.
+- PPO hidden-layer vs. actor-head locus test, item 9/Future Research
+  item 3 (`docs/symbolic_stabilization_ppo_gae_lambda_actor_head_trajectory.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.34) -- split the
+  two remaining candidate loci into independent, Holm-corrected
+  families at the same N=1-vs-N=3 checkpoints. **Neither supports the
+  hypothesis:** the hidden-delta family is non-significant throughout
+  (d=0.148, 0.096, 0.155); the actor-head family *is* significant at
+  block 30 (holm p=0.0098) but in the opposite direction -- N=1's
+  causal-row norm grows more than N=3's, not less. Three consecutive
+  probes (input weight, hidden activation, actor-head weight) now
+  rule out any single component's magnitude as the explanation for a
+  6.3x aggregate difference. **Item 9's "why" question remains open,
+  now pointing toward directional/alignment effects, the critic head,
+  or advantage-normalization dynamics, not yet pre-registered.**

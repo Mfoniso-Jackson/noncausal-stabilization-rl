@@ -1,0 +1,7 @@
+family,block,n1_retained_mean,n3_retained_mean,t_stat,p_value,holm_adjusted_p,cohens_d,has_effect
+hidden_delta,5,1.007611,1.011963,0.563073,0.575556,1.0,0.14787,False
+hidden_delta,15,1.017247,1.021652,0.364123,0.71709,1.0,0.095623,False
+hidden_delta,30,1.026488,1.034216,0.590178,0.557364,1.0,0.154988,False
+actor_head_row,5,1.076374,1.0762,-0.02721,0.978385,0.978385,-0.007146,False
+actor_head_row,15,1.17476,1.156719,-1.371255,0.175578,0.351156,-0.360109,False
+actor_head_row,30,1.264274,1.220985,-3.069321,0.003261,0.009783,-0.806043,False
