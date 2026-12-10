@@ -165,8 +165,13 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    inapplicable, not negative -- a different algorithm or tuning with a
    real baseline effect is needed first. The entropy-coefficient,
    learning-rate, and clip-range sweeps below (item 11) each ruled out
-   one specific candidate fix; still blocked on GAE lambda producing
-   one, or on a different algorithm entirely.
+   one specific candidate fix. The GAE-lambda sweep (item 11) found a
+   genuine lead instead of a fourth ruled-out candidate -- one cell
+   (`gae_lambda=0.0`, `v=0.5`) survives Holm correction, with an
+   unexplained mechanism and an unresolved near-miss sibling cell --
+   so item 9 is tentatively, not yet confirmedly, one seed top-up away
+   from unblocked.
+
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
@@ -175,7 +180,9 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
     already tested. Entropy coefficient, learning rate, and clip range
-    done (see Closed below); only GAE lambda remains open.
+    done (see Closed below); GAE lambda found a genuine lead rather
+    than a fourth ruled-out candidate -- not yet closed pending a
+    seed top-up.
 12. **The true population/ecosystem-scale claim.** Both single-agent
     reports' original motivating question -- emergence among
     potentially billions of interacting agents -- remains untested

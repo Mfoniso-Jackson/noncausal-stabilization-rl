@@ -1,0 +1,5 @@
+gae_lambda,validity,decorrelate_mean,naive_total_matched_mean,decorrelate_final_entropy,naive_final_entropy,t_stat,p_value,cohens_d,bootstrap_diff_lo,bootstrap_diff_hi,declines_predicted_direction,holm_p,significant_corrected
+0.0,0.5,0.00909,0.005478,0.038267,0.038249,3.236332,0.003105,1.223214,0.00146,0.005691,True,0.012422,True
+0.0,0.95,0.008657,0.006425,0.043455,0.045869,1.987238,0.056758,0.751103,0.000107,0.004267,True,0.170274,False
+1.0,0.5,0.020399,0.016419,0.078694,0.093846,1.495451,0.145983,0.565227,-0.000993,0.009095,True,0.170274,False
+1.0,0.95,0.0205,0.015189,0.074788,0.08468,1.827554,0.078293,0.690749,-0.000212,0.010669,True,0.170274,False
