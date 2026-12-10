@@ -162,26 +162,35 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 9. **Capacity-sharing interference on an on-policy algorithm that
    actually shows a real single-symbol effect** (Future Research item
    3). **Attempted: `docs/symbolic_stabilization_report.md` Sections
-   7.30-7.32, testing S26, its padded-shape-control follow-up, and an
-   N=3 extension.** With the confirmed `gae_lambda=0.0` baseline
-   (Section 7.16) applied to the multi-symbol design, N1 replicates
-   cleanly and N2/N3 are also significant -- but the interference
-   comparison moves in an unprecedented *growing*, not shrinking,
-   direction (N=1: 0.0091, N=2: 0.0322, N=3: 0.0574), a pattern no
-   other tested architecture shows. Initially flagged as likely a
-   measurement-scale artifact, a padded shape control
-   (`cue_validities=[0.95, 0.0]`, mirroring Section 7.3) **reversed
-   that flag**: shape explains only a minority of each arm's
-   inflation (10.7% decorrelate, 32.0% naive); the majority (89.3%,
-   68.0%) requires the companion to be genuinely informative -- the
-   same minority-shape/majority-genuine structure every prior shape
-   decomposition in this report found, just in the opposite
-   (growing, not shrinking) direction. **A further N=3 extension
-   confirms this is a genuine, continuing three-point dose-response**
-   (both tests significant, holm p=0.0282/0.000038), not an isolated
-   N=2 anomaly, decelerating proportionally (3.54x then 1.79x) but not
-   absolutely. **The "is this real" question is now resolved: yes,
-   substantially genuine and dose-graded, not primarily shape.** The
+   7.30-7.33, testing S26, its padded-shape-control follow-up, an N=3
+   extension, and a per-weight trajectory inspection.** With the
+   confirmed `gae_lambda=0.0` baseline (Section 7.16) applied to the
+   multi-symbol design, N1 replicates cleanly and N2/N3 are also
+   significant -- but the interference comparison moves in an
+   unprecedented *growing*, not shrinking, direction (N=1: 0.0091,
+   N=2: 0.0322, N=3: 0.0574), a pattern no other tested architecture
+   shows. Initially flagged as likely a measurement-scale artifact, a
+   padded shape control (`cue_validities=[0.95, 0.0]`, mirroring
+   Section 7.3) **reversed that flag**: shape explains only a
+   minority of each arm's inflation (10.7% decorrelate, 32.0% naive);
+   the majority (89.3%, 68.0%) requires the companion to be genuinely
+   informative -- the same minority-shape/majority-genuine structure
+   every prior shape decomposition in this report found, just in the
+   opposite (growing, not shrinking) direction. **A further N=3
+   extension confirms this is a genuine, continuing three-point
+   dose-response** (both tests significant, holm p=0.0282/0.000038),
+   not an isolated N=2 anomaly, decelerating proportionally (3.54x
+   then 1.79x) but not absolutely. **The "is this real" question is
+   resolved: yes, substantially genuine and dose-graded, not
+   primarily shape.** A per-weight trajectory inspection (adapting
+   S23's instrumentation to PPO's hidden layer) then tested *how*:
+   comparing N=1 vs. N=3's decorrelated-symbol weight-column
+   trajectory through intervention found **no significant
+   localization** to this one weight (holm p=0.616/0.616/0.417 across
+   checkpoints 5/15/30), though the effect size grows monotonically
+   (d=0.206 to 0.394) -- the growth runs through some other channel
+   (plausibly the actor head or hidden-layer interactions with the
+   companion symbols' own weights), not this specific probe. The
    "why" question -- what makes this one PPO configuration show
    genuine facilitation where every other tested architecture and
    hyperparameter shows genuine interference -- remains open for a
@@ -354,7 +363,20 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   three-point dose-response, decelerating proportionally (3.54x then
   1.79x) but not absolutely -- the opposite pattern from the
   original shrinking dose-response. **Item 9's "is this real"
-  question is resolved** (yes, and dose-graded); its "why" question
-  (what makes this one PPO configuration show genuine facilitation
-  where every other tested case shows genuine interference) remains
-  open, not yet pre-registered.
+  question is resolved** (yes, and dose-graded).
+- PPO per-weight trajectory inspection, item 9/Future Research item 3
+  (`docs/symbolic_stabilization_ppo_gae_lambda_per_weight_trajectory.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.33) -- adapted
+  S23's per-weight-column instrumentation to PPO's hidden layer
+  (`net.shared[0]`) to test *how* the growth happens, comparing N=1
+  vs. N=3's decorrelated weight-column trajectory through
+  intervention. **Not localized:** no checkpoint significant (holm
+  p=0.616, 0.616, 0.417 at blocks 5/15/30), though the effect size
+  grows monotonically (d=0.206 to 0.394) and both conditions'
+  weight-column norms mildly grow rather than decay -- but far too
+  little to explain the aggregate metric's 6.3x N1-to-N3 ratio. This
+  is a genuine negative result at this specific probe, not evidence
+  against the already-confirmed effect; it points toward the actor
+  head or hidden-layer interactions with the companion symbols' own
+  weights as the next diagnostic. **Item 9's "why" question remains
+  open, not yet pre-registered.**
