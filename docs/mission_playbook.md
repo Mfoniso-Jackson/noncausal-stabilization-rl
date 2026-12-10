@@ -161,21 +161,23 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 9. **Capacity-sharing interference on an on-policy algorithm that
    actually shows a real single-symbol effect** (Future Research item
-   3). **UNBLOCKED as of `docs/research_report.md` Section 7.16.**
-   Three of item 11's four hyperparameters (entropy coefficient,
-   learning rate, clip range) each ruled out one candidate fix, but
-   the fourth, `gae_lambda=0.0`, is now a *confirmed*, non-null,
-   on-policy single-symbol PPO baseline (n=40, both validity levels,
-   p=0.0003/p<0.0001) -- the first anywhere in this research program.
-   Its mechanism is still unexplained (not reduced entropy collapse,
-   the one explanation ruled out for the other three). The actual
-   multi-symbol capacity-sharing test on PPO has *not* yet been run;
-   the clear next step is applying `gae_lambda=0.0` to
-   `docs/symbolic_stabilization_report.md`'s own
-   `docs/symbolic_stabilization_ppo_architecture.md` N=1/N=2 design
-   (companion-report territory, not this report's). This item now
-   belongs with Tier 2 in spirit (validated machinery, clear next
-   step) but is left numbered here to avoid breaking cross-references.
+   3). **Attempted: `docs/symbolic_stabilization_report.md` Section
+   7.30, testing S26.** With the confirmed `gae_lambda=0.0` baseline
+   (Section 7.16) applied to the multi-symbol N=1/N=2 design, N1
+   replicates cleanly and N2 is also significant -- but the
+   interference comparison moves in an unprecedented *growing*, not
+   shrinking, direction (N2's decorrelate magnitude 3.5x N1's), a
+   pattern no other tested architecture shows. This is flagged as
+   likely a measurement-scale artifact (both the decorrelate and
+   naive arms inflate by a similar ~3.5-3.7x factor from N=1 to N=2,
+   unlike every prior architecture, where only the decorrelate arm
+   moved) rather than genuine facilitation, but is reported as an
+   open, unresolved anomaly, not forced into either the
+   "generalizes" or "extinguishes" bucket. **Not closed.** The natural
+   next diagnostic is a padded-shape control (mirroring Section 7.4's
+   shape-vs-genuine-interference decomposition) to test whether the
+   growth is shape-driven or a genuine, PPO-specific effect -- this
+   has not been pre-registered or run.
 
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
@@ -315,10 +317,16 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   decisively (p=0.0003, p<0.0001), with effect sizes growing rather
   than shrinking -- the opposite of a small-sample-noise signature.
   **Item 11 is now fully closed** (all four hyperparameters tested,
-  three ruled out, one confirmed), and **item 9 is unblocked**: this is
-  the first confirmed, non-null, on-policy single-symbol persistence
-  baseline in this research program. The actual multi-symbol
-  capacity-sharing test on PPO has not yet been run; that is item 9's
-  own remaining, now-actionable work, using this baseline in the
-  companion report's `docs/symbolic_stabilization_ppo_architecture.md`
-  N=1/N=2 design.
+  three ruled out, one confirmed), and **item 9 was unblocked**: this
+  is the first confirmed, non-null, on-policy single-symbol
+  persistence baseline in this research program.
+- PPO capacity-sharing test at `gae_lambda=0.0`, item 9/Future
+  Research item 3 (`docs/symbolic_stabilization_ppo_gae_lambda_interference.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.30, testing S26)
+  -- the baseline above applied to the multi-symbol N=1/N=2 design.
+  N1 replicates, N2 is significant, but the interference comparison
+  grows rather than shrinks (3.5x), unlike any other architecture
+  tested. Flagged as likely a measurement-scale artifact (both arms
+  inflate similarly) rather than genuine facilitation, but **left
+  open, not resolved** -- item 9 is attempted, not closed; see Tier 3
+  item 9 above for the still-needed padded-shape-control follow-up.
