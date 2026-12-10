@@ -163,9 +163,9 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    actually shows a real single-symbol effect** (Future Research item
    3). PPO's own single-symbol null makes the multi-symbol question
    inapplicable, not negative -- a different algorithm or tuning with a
-   real baseline effect is needed first. The entropy-coefficient and
-   learning-rate sweeps below (item 11) each ruled out one specific
-   candidate fix; still blocked on clip range or GAE lambda producing
+   real baseline effect is needed first. The entropy-coefficient,
+   learning-rate, and clip-range sweeps below (item 11) each ruled out
+   one specific candidate fix; still blocked on GAE lambda producing
    one, or on a different algorithm entirely.
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
@@ -174,8 +174,8 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 11. **A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
-    already tested. Entropy coefficient and learning rate done (see
-    Closed below); clip range and GAE lambda remain open.
+    already tested. Entropy coefficient, learning rate, and clip range
+    done (see Closed below); only GAE lambda remains open.
 12. **The true population/ecosystem-scale claim.** Both single-agent
     reports' original motivating question -- emergence among
     potentially billions of interacting agents -- remains untested
@@ -283,3 +283,11 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   intermediate level's closest cell (p=0.076) neither survives
   correction nor replicates across both validity levels. Item 11 and
   item 9 both remain open on clip range and GAE lambda.
+- PPO clip-range sweep, the clip-range slice of item 11/Section 13.2
+  item 5 (`docs/cue_validity_ppo_clip_range_sweep.md`,
+  `docs/research_report.md` Section 7.14) -- tightening `clip_eps`
+  (0.1, 0.05) also ruled out: the entropy diagnostic shows a real but
+  much weaker slowed-convergence effect than learning rate's (0.08-0.16
+  vs. 0.6-1.3), insufficient to produce a correction-surviving gap at
+  either level (closest p=0.070). Item 11 and item 9 both remain open
+  only on GAE lambda.

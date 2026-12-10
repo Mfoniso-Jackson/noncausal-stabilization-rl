@@ -1,0 +1,5 @@
+clip_eps,validity,decorrelate_mean,naive_total_matched_mean,decorrelate_final_entropy,naive_final_entropy,t_stat,p_value,cohens_d,bootstrap_diff_lo,bootstrap_diff_hi,declines_predicted_direction,holm_p,significant_corrected
+0.1,0.5,0.018538,0.013022,0.106789,0.08528,1.886674,0.069614,0.713095,0.000208,0.011189,True,0.278455,False
+0.1,0.95,0.018489,0.014251,0.075488,0.081288,1.567365,0.128263,0.592408,-0.001215,0.008844,True,0.384788,False
+0.05,0.5,0.026294,0.022485,0.155699,0.139116,1.230869,0.228611,0.465224,-0.001751,0.009644,True,0.457223,False
+0.05,0.95,0.027692,0.031285,0.136019,0.16223,-1.014573,0.318997,-0.383472,-0.0103,0.00335,False,0.457223,False
