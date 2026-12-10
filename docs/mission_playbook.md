@@ -161,28 +161,33 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 9. **Capacity-sharing interference on an on-policy algorithm that
    actually shows a real single-symbol effect** (Future Research item
-   3). PPO's own single-symbol null makes the multi-symbol question
-   inapplicable, not negative -- a different algorithm or tuning with a
-   real baseline effect is needed first. The entropy-coefficient,
-   learning-rate, and clip-range sweeps below (item 11) each ruled out
-   one specific candidate fix. The GAE-lambda sweep (item 11) found a
-   genuine lead instead of a fourth ruled-out candidate -- one cell
-   (`gae_lambda=0.0`, `v=0.5`) survives Holm correction, with an
-   unexplained mechanism and an unresolved near-miss sibling cell --
-   so item 9 is tentatively, not yet confirmedly, one seed top-up away
-   from unblocked.
+   3). **UNBLOCKED as of `docs/research_report.md` Section 7.16.**
+   Three of item 11's four hyperparameters (entropy coefficient,
+   learning rate, clip range) each ruled out one candidate fix, but
+   the fourth, `gae_lambda=0.0`, is now a *confirmed*, non-null,
+   on-policy single-symbol PPO baseline (n=40, both validity levels,
+   p=0.0003/p<0.0001) -- the first anywhere in this research program.
+   Its mechanism is still unexplained (not reduced entropy collapse,
+   the one explanation ruled out for the other three). The actual
+   multi-symbol capacity-sharing test on PPO has *not* yet been run;
+   the clear next step is applying `gae_lambda=0.0` to
+   `docs/symbolic_stabilization_report.md`'s own
+   `docs/symbolic_stabilization_ppo_architecture.md` N=1/N=2 design
+   (companion-report territory, not this report's). This item now
+   belongs with Tier 2 in spirit (validated machinery, clear next
+   step) but is left numbered here to avoid breaking cross-references.
 
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
     gridworld-style environments used so far.
-11. **A systematic PPO hyperparameter sweep** (learning rate, clip
+11. ~~**A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
-    already tested. Entropy coefficient, learning rate, and clip range
-    done (see Closed below); GAE lambda found a genuine lead rather
-    than a fourth ruled-out candidate -- not yet closed pending a
-    seed top-up.
+    already tested.~~ **Done, see Closed below.** All four
+    hyperparameters tested; three ruled out, one (GAE lambda=0.0)
+    confirmed as a genuine, non-null baseline -- feeding directly into
+    item 9's unblocking above.
 12. **The true population/ecosystem-scale claim.** Both single-agent
     reports' original motivating question -- emergence among
     potentially billions of interacting agents -- remains untested
@@ -296,5 +301,24 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   (0.1, 0.05) also ruled out: the entropy diagnostic shows a real but
   much weaker slowed-convergence effect than learning rate's (0.08-0.16
   vs. 0.6-1.3), insufficient to produce a correction-surviving gap at
-  either level (closest p=0.070). Item 11 and item 9 both remain open
-  only on GAE lambda.
+  either level (closest p=0.070).
+- PPO GAE-lambda sweep and seed top-up, the fourth and final slice of
+  item 11/Section 13.2 item 5
+  (`docs/cue_validity_ppo_gae_lambda_sweep.md`,
+  `docs/cue_validity_ppo_gae_lambda_seed_topup.md`,
+  `docs/research_report.md` Sections 7.15-7.16) -- unlike the other
+  three, this did not rule GAE lambda out. At `gae_lambda=0.0`, n=15
+  found one correction-surviving cell with an unexplained mechanism
+  (not reduced entropy collapse -- the pre-registration's own proposed
+  explanation was ruled out by the entropy diagnostic itself) and a
+  near-miss sibling cell; a seed top-up to n=40 confirmed both cells
+  decisively (p=0.0003, p<0.0001), with effect sizes growing rather
+  than shrinking -- the opposite of a small-sample-noise signature.
+  **Item 11 is now fully closed** (all four hyperparameters tested,
+  three ruled out, one confirmed), and **item 9 is unblocked**: this is
+  the first confirmed, non-null, on-policy single-symbol persistence
+  baseline in this research program. The actual multi-symbol
+  capacity-sharing test on PPO has not yet been run; that is item 9's
+  own remaining, now-actionable work, using this baseline in the
+  companion report's `docs/symbolic_stabilization_ppo_architecture.md`
+  N=1/N=2 design.

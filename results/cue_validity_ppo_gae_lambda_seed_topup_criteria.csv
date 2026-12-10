@@ -1,0 +1,3 @@
+validity,n,decorrelate_mean,naive_total_matched_mean,t_stat,p_value,cohens_d,bootstrap_diff_lo,bootstrap_diff_hi,declines_predicted_direction,holm_p,significant_corrected
+0.5,40,0.008389,0.005728,3.742901,0.000346,0.847598,0.001292,0.003991,True,0.000346,True
+0.95,40,0.009372,0.006686,4.213464,6.7e-05,0.954158,0.001462,0.003907,True,0.000134,True
