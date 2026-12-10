@@ -161,23 +161,26 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 9. **Capacity-sharing interference on an on-policy algorithm that
    actually shows a real single-symbol effect** (Future Research item
-   3). **Attempted: `docs/symbolic_stabilization_report.md` Section
-   7.30, testing S26.** With the confirmed `gae_lambda=0.0` baseline
-   (Section 7.16) applied to the multi-symbol N=1/N=2 design, N1
-   replicates cleanly and N2 is also significant -- but the
-   interference comparison moves in an unprecedented *growing*, not
-   shrinking, direction (N2's decorrelate magnitude 3.5x N1's), a
-   pattern no other tested architecture shows. This is flagged as
-   likely a measurement-scale artifact (both the decorrelate and
-   naive arms inflate by a similar ~3.5-3.7x factor from N=1 to N=2,
-   unlike every prior architecture, where only the decorrelate arm
-   moved) rather than genuine facilitation, but is reported as an
-   open, unresolved anomaly, not forced into either the
-   "generalizes" or "extinguishes" bucket. **Not closed.** The natural
-   next diagnostic is a padded-shape control (mirroring Section 7.4's
-   shape-vs-genuine-interference decomposition) to test whether the
-   growth is shape-driven or a genuine, PPO-specific effect -- this
-   has not been pre-registered or run.
+   3). **Attempted: `docs/symbolic_stabilization_report.md` Sections
+   7.30-7.31, testing S26 and its padded-shape-control follow-up.**
+   With the confirmed `gae_lambda=0.0` baseline (Section 7.16) applied
+   to the multi-symbol N=1/N=2 design, N1 replicates cleanly and N2
+   is also significant -- but the interference comparison moves in an
+   unprecedented *growing*, not shrinking, direction (N2's decorrelate
+   magnitude 3.5x N1's), a pattern no other tested architecture shows.
+   Initially flagged as likely a measurement-scale artifact, a padded
+   shape control (`cue_validities=[0.95, 0.0]`, mirroring Section
+   7.3) **reversed that flag**: shape explains only a minority of each
+   arm's inflation (10.7% decorrelate, 32.0% naive); the majority
+   (89.3%, 68.0%) requires the companion to be genuinely informative --
+   the same minority-shape/majority-genuine structure every prior
+   shape decomposition in this report found, just in the opposite
+   (growing, not shrinking) direction. **The "is this real" question
+   is now resolved: yes, substantially genuine, not primarily shape.**
+   The "why" question -- what makes this one PPO configuration show
+   genuine facilitation where every other tested architecture and
+   hyperparameter shows genuine interference -- remains open for a
+   future, dedicated mechanistic investigation, not yet pre-registered.
 
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
@@ -326,7 +329,16 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   -- the baseline above applied to the multi-symbol N=1/N=2 design.
   N1 replicates, N2 is significant, but the interference comparison
   grows rather than shrinks (3.5x), unlike any other architecture
-  tested. Flagged as likely a measurement-scale artifact (both arms
-  inflate similarly) rather than genuine facilitation, but **left
-  open, not resolved** -- item 9 is attempted, not closed; see Tier 3
-  item 9 above for the still-needed padded-shape-control follow-up.
+  tested. Initially flagged as likely a measurement-scale artifact.
+- PPO padded-shape control, item 9/Future Research item 3
+  (`docs/symbolic_stabilization_ppo_gae_lambda_interference_padded_control.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.31) -- tested the
+  flagged artifact hypothesis directly with a `[0.95, 0.0]` dummy
+  companion, mirroring Section 7.3. **Reverses the flag:** shape
+  explains only a minority of each arm's inflation (10.7% decorrelate,
+  32.0% naive); the majority (89.3%, 68.0%) requires the companion to
+  be genuinely informative. The growth is substantially real, not a
+  scale artifact. **Item 9's "is this real" question is resolved**
+  (yes); its "why" question (what makes this one PPO configuration
+  show genuine facilitation where every other tested case shows
+  genuine interference) remains open, not yet pre-registered.
