@@ -163,10 +163,10 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    actually shows a real single-symbol effect** (Future Research item
    3). PPO's own single-symbol null makes the multi-symbol question
    inapplicable, not negative -- a different algorithm or tuning with a
-   real baseline effect is needed first. The entropy-coefficient sweep
-   below (item 11) ruled out one specific candidate fix; still blocked
-   on learning rate, clip range, or GAE lambda producing one, or on a
-   different algorithm entirely.
+   real baseline effect is needed first. The entropy-coefficient and
+   learning-rate sweeps below (item 11) each ruled out one specific
+   candidate fix; still blocked on clip range or GAE lambda producing
+   one, or on a different algorithm entirely.
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
@@ -174,8 +174,8 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 11. **A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
-    already tested. Entropy coefficient done (see Closed below); learning
-    rate, clip range, and GAE lambda remain open.
+    already tested. Entropy coefficient and learning rate done (see
+    Closed below); clip range and GAE lambda remain open.
 12. **The true population/ecosystem-scale claim.** Both single-agent
     reports' original motivating question -- emergence among
     potentially billions of interacting agents -- remains untested
@@ -273,3 +273,13 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   both arms rather than selectively where the cue is informative. This
   specific hyperparameter is ruled out; item 11 and item 9 both remain
   open on learning rate, clip range, and GAE lambda.
+- PPO learning-rate sweep, the learning-rate slice of item 11/Section
+  13.2 item 5 (`docs/cue_validity_ppo_learning_rate_sweep.md`,
+  `docs/research_report.md` Section 7.13) -- lowering `lr` (1e-4, 3e-5)
+  also ruled out, via a different failure mode than entropy
+  coefficient's: the lower level (3e-5) leaves the policy undertrained
+  (final entropy near the theoretical maximum in both arms, no
+  meaningful differentiation) rather than preserving a signal, and the
+  intermediate level's closest cell (p=0.076) neither survives
+  correction nor replicates across both validity levels. Item 11 and
+  item 9 both remain open on clip range and GAE lambda.
