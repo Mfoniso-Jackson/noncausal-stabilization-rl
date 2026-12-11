@@ -19,7 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.stats import compare_groups, cohens_d
+from analysis.stats import compare_groups, cohens_d, holm_bonferroni
 from experiments.symbolic_stabilization_identity_experiment import (
     ACQUISITION_EPISODES,
     BLOCK_SIZE,
@@ -135,19 +135,6 @@ def bootstrap_ratio_diff_ci(n1_noise0, n2_noise0, n1_noise6, n2_noise6, n_resamp
     point_ratio0 = (sum(groups[1]) / sizes[1]) / (sum(groups[0]) / sizes[0])
     point_ratio6 = (sum(groups[3]) / sizes[3]) / (sum(groups[2]) / sizes[2])
     return diffs[lo_idx], diffs[hi_idx], point_ratio6 - point_ratio0, point_ratio0, point_ratio6
-
-
-def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [adjusted[i] for i in range(n)]
 
 
 def write_csv(path, rows, fieldnames):

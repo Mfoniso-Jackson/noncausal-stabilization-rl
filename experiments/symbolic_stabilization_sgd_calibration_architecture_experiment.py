@@ -29,7 +29,7 @@ import torch.optim as optim
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.stats import compare_groups, cohens_d
+from analysis.stats import compare_groups, cohens_d, holm_bonferroni
 from experiments.symbolic_stabilization_neural_architecture_experiment import (
     ACQUISITION_EPISODES,
     BATCH_SIZE,
@@ -197,19 +197,6 @@ def difference_in_differences(n1_a, n2_a, n1_b, n2_b):
     z_stat = did / se_did if se_did > 0 else float("nan")
     p_value = 2.0 * (1.0 - 0.5 * (1.0 + math.erf(abs(z_stat) / math.sqrt(2.0))))
     return diff_a, diff_b, z_stat, p_value
-
-
-def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [adjusted[i] for i in range(n)]
 
 
 def write_csv(path, rows, fieldnames):

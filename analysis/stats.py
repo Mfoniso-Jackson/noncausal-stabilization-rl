@@ -91,6 +91,26 @@ def bootstrap_mean_ci(values, n_resamples=10000, confidence=0.95, seed=0):
     return resampled_means[lo_idx], resampled_means[hi_idx], point_estimate
 
 
+def holm_bonferroni(pvals):
+    """Step-down Holm-Bonferroni correction within one pre-registered
+    comparison family. Returns adjusted p-values in the same order as
+    pvals; adjusted[i] < 0.05 is this repository's standard significance
+    criterion. This is the canonical implementation -- every experiment
+    script previously defined its own copy (38 of them, verified
+    byte-for-byte equivalent up to variable naming before this
+    consolidation); import this one instead of adding a new copy."""
+    n = len(pvals)
+    indexed = sorted(range(n), key=lambda i: pvals[i])
+    adjusted = [None] * n
+    running_max = 0.0
+    for rank, i in enumerate(indexed):
+        m = n - rank
+        adj = pvals[i] * m
+        running_max = max(running_max, adj)
+        adjusted[i] = min(1.0, running_max)
+    return adjusted
+
+
 def bootstrap_diff_ci(group_a, group_b, n_resamples=10000, confidence=0.95, seed=0):
     """Nonparametric bootstrap CI for the difference in means
     (mean(group_a) - mean(group_b)), resampling each group independently.

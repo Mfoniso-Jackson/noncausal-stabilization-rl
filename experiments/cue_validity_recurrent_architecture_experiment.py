@@ -26,7 +26,7 @@ import torch.optim as optim
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.stats import compare_groups, cohens_d
+from analysis.stats import compare_groups, cohens_d, holm_bonferroni
 from env.cue_validity_env import ACTION_CAUSAL, ACTION_CUE, NEUTRAL_ACTIONS, CueValidityEnv
 from experiments.cue_validity_nonlinear_experiment import NeuralAgentWrapper
 from experiments.cue_validity_proxy_dependence_experiment import LinearAgentWrapper
@@ -268,19 +268,6 @@ def run_naive_arm(condition, validity, seed):
 def mean(values):
     values = list(values)
     return sum(values) / max(1, len(values))
-
-
-def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [adjusted[i] for i in range(n)]
 
 
 def gap_values(summaries, condition, validity, label):

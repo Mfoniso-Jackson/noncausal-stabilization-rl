@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.stats import cohens_d, compare_groups
+from analysis.stats import cohens_d, compare_groups, holm_bonferroni
 from experiments.cue_validity_proxy_dependence_experiment import (
     EPSILON_END,
     EPSILON_START,
@@ -179,18 +179,6 @@ def write_csv(path, rows, fieldnames):
         writer.writeheader()
         for row in rows:
             writer.writerow(row)
-
-
-def holm_bonferroni(pvals):
-    order = sorted(range(len(pvals)), key=lambda i: pvals[i])
-    m = len(pvals)
-    adjusted = [None] * m
-    running_max = 0.0
-    for rank, idx in enumerate(order):
-        corrected = pvals[idx] * (m - rank)
-        running_max = max(running_max, corrected)
-        adjusted[idx] = min(1.0, running_max)
-    return adjusted
 
 
 def run():

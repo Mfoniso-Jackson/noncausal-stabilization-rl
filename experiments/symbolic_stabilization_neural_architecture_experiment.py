@@ -24,7 +24,7 @@ import torch.optim as optim
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from analysis.stats import compare_groups, cohens_d
+from analysis.stats import compare_groups, cohens_d, holm_bonferroni
 from env.multi_symbol_cue_validity_env import ACTION_CAUSAL, MultiSymbolCueValidityEnv
 from metrics.cue_validity import cue_dependence_score, proxy_dependence
 
@@ -206,19 +206,6 @@ def run_naive_arm(cue_validities, target_symbol, seed):
         "acquisition_proxy_dependence": None,
         "final_proxy_dependence": round(final_dep, 6),
     }
-
-
-def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [adjusted[i] for i in range(n)]
 
 
 def mean(values):

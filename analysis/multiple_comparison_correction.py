@@ -10,6 +10,11 @@ results.
 
 import csv
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from analysis.stats import holm_bonferroni as _holm_bonferroni
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
@@ -22,16 +27,11 @@ def read(path):
 
 
 def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [(i, pvals[i], adjusted[i], adjusted[i] < 0.05) for i in range(n)]
+    """This module's own (index, raw_p, adjusted_p, significant) detail
+    format, built on the canonical correction in analysis/stats.py rather
+    than a separate copy of the Holm step-down math."""
+    adjusted = _holm_bonferroni(pvals)
+    return [(i, pvals[i], adjusted[i], adjusted[i] < 0.05) for i in range(len(pvals))]
 
 
 def build_families():

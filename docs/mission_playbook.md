@@ -261,6 +261,24 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 ### Closed (for reference -- do not re-open without a specific new reason)
 
+- **Process audit finding: `holm_bonferroni` consolidated to one
+  canonical implementation.** Not a Future Research item -- found via
+  a self-audit of the research program's own practices. The function
+  that turns every experiment's raw p-values into its pre-registered
+  significance verdicts had been independently copy-pasted into 37 of
+  ~45 experiment scripts plus `analysis/multiple_comparison_correction.py`,
+  with no shared import and no dedicated unit test anywhere in the
+  suite, despite being the single most load-bearing statistical
+  function in the whole project. Manually verified all 38 copies were
+  logically identical (cosmetic variable-naming differences only, one
+  genuinely distinct richer-tuple wrapper in the correction module)
+  before consolidating to `analysis/stats.py::holm_bonferroni`, adding
+  six known-answer unit tests (`tests/holm_bonferroni_test.py` --
+  tie-handling, the step-down monotonicity property specifically,
+  capping at 1.0, input-order preservation), and updating every caller
+  to import it. Behavior-preserving: the retrospective correction
+  report's output is unchanged.
+
 - External, out-of-repository timestamping of pre-registrations
   (Section 13.2 item 6; `docs/preregistration_timestamping.md`,
   `scripts/timestamp_preregistration.py`) -- GitHub issue-comment

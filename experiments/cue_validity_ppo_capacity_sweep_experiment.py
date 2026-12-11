@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agents.ppo_agent import PPOAgent
-from analysis.stats import compare_groups, cohens_d
+from analysis.stats import compare_groups, cohens_d, holm_bonferroni
 from experiments.cue_validity_proxy_dependence_experiment import SEEDS, make_env, mean
 from experiments.cue_validity_ppo_experiment import read_metrics, run_rollout_block
 
@@ -89,19 +89,6 @@ def load_reused_width32(validity):
         row["final_proxy_dependence"] = float(row["final_proxy_dependence"])
     naive = [abs(r["final_proxy_dependence"]) for r in naive_rows if r["validity"] == validity]
     return decorrelate, naive
-
-
-def holm_bonferroni(pvals):
-    n = len(pvals)
-    indexed = sorted(range(n), key=lambda i: pvals[i])
-    adjusted = [None] * n
-    running_max = 0.0
-    for rank, i in enumerate(indexed):
-        m = n - rank
-        adj = pvals[i] * m
-        running_max = max(running_max, adj)
-        adjusted[i] = min(1.0, running_max)
-    return [adjusted[i] for i in range(n)]
 
 
 def write_csv(path, rows, fieldnames):
