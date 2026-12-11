@@ -214,7 +214,13 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
-    gridworld-style environments used so far.
+    gridworld-style environments used so far. **Reward-topology half
+    done**, see Closed below: `env/multi_step_causal_env.py` (two
+    temporally-separated, partial-credit causal checkpoints per episode)
+    replicates both own-effect and standard-direction interference
+    cleanly -- the PPO growth anomaly does not generalize to this
+    environment. The continuous-control half remains open, with its own
+    separate pre-registration and new agent infrastructure.
 11. ~~**A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
@@ -423,3 +429,19 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   mechanism**, not the critic or any weight's magnitude. Lower-priority
   remainder: why the raw std is smaller at higher N, and whether the
   clipped-surrogate ratio or entropy bonus play any further role.
+- Third environment, reward-topology half, item 10
+  (`env/multi_step_causal_env.py`,
+  `docs/symbolic_stabilization_multistep_causal_topology.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.36) -- two
+  temporally-separated, partial-credit causal checkpoints per episode
+  (the cue is observed exactly at the first checkpoint, matching every
+  other environment's `cue_phase == target_phase` convention for a
+  memoryless agent; an earlier draft that separated the two was caught
+  and fixed during smoke-testing). Own-effect-plus-interference design,
+  DQN-style linear agent, 30 seeds per condition. **All three tests
+  significant** (p<0.0001; d=2.956, 2.846, -7.702): own-effect
+  replicates at N=1 and N=2, and interference *shrinks* N2 vs. N1 in
+  the standard direction -- the PPO growth anomaly (item 9) does not
+  generalize to this environment, confirming it is specific to that
+  algorithm/hyperparameter combination. The continuous-control half of
+  item 10 is a separate build with its own agent infrastructure.
