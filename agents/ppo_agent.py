@@ -55,6 +55,7 @@ class PPOAgent:
         value_coef=0.5,
         max_grad_norm=0.5,
         hidden_size=32,
+        fixed_adv_std=None,
     ):
         torch.manual_seed(seed)
         self.rng = random.Random(seed)
@@ -68,6 +69,15 @@ class PPOAgent:
         self.entropy_coef = entropy_coef
         self.value_coef = value_coef
         self.max_grad_norm = max_grad_norm
+        # None (default): normalize by each update() call's own empirical
+        # advantage-batch std, exactly as before this parameter existed.
+        # A float: use that fixed value as the normalization divisor on
+        # every update() call instead, regardless of the batch's own std.
+        # Diagnostic-only, for isolating whether a per-batch-std-driven
+        # amplification causes an effect, by holding the divisor constant
+        # across conditions that would otherwise differ in their own std
+        # (docs/symbolic_stabilization_ppo_advantage_std_ablation.md).
+        self.fixed_adv_std = fixed_adv_std
 
         self.net = ActorCriticNet(feature_dim, action_dim, hidden_size).to(self.device)
         self.optimizer = optim.Adam(self.net.parameters(), lr=lr)
@@ -136,7 +146,7 @@ class PPOAgent:
         advantages_t = torch.tensor(advantages, dtype=torch.float32, device=self.device)
         returns_t = torch.tensor(returns, dtype=torch.float32, device=self.device)
 
-        adv_std = advantages_t.std(unbiased=False)
+        adv_std = advantages_t.std(unbiased=False) if self.fixed_adv_std is None else self.fixed_adv_std
         if adv_std > 1e-8:
             advantages_t = (advantages_t - advantages_t.mean()) / (adv_std + 1e-8)
 

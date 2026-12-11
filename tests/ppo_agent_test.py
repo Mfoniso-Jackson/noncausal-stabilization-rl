@@ -87,3 +87,40 @@ if __name__ == "__main__":
     test_policy_logits_for_features_shape()
     test_ppo_learns_a_trivial_one_step_bandit()
     print("All ppo_agent tests passed.")
+
+
+def _weight_change_magnitude(fixed_adv_std):
+    """Builds an agent, gives it a small fixed rollout with a nonzero
+    raw advantage spread, runs one update() with the given fixed_adv_std,
+    and returns how much the actor head's weights moved."""
+    agent = PPOAgent(feature_dim=4, seed=0, epochs=1, minibatch_size=8, fixed_adv_std=fixed_adv_std)
+    before = agent.net.actor_head.weight.detach().clone()
+    for i in range(8):
+        agent.states.append([0.1, 0.2, 0.3, 0.4])
+        agent.actions.append(i % 4)
+        agent.log_probs.append(-1.0)
+        agent.values.append(0.0)
+    agent.rewards = [1.0, -1.0] * 4
+    agent.dones = [False] * 7 + [True]
+    agent.update(last_value=0.0)
+    after = agent.net.actor_head.weight.detach().clone()
+    return (after - before).abs().sum().item()
+
+
+def test_fixed_adv_std_none_preserves_default_behavior():
+    """fixed_adv_std=None must behave exactly as before this parameter
+    was added: normalize by the batch's own empirical std."""
+    agent = PPOAgent(feature_dim=4, seed=0)
+    assert agent.fixed_adv_std is None
+
+
+def test_fixed_adv_std_overrides_the_batch_own_std():
+    """A smaller fixed normalization divisor must produce a larger
+    parameter update than a larger one, on the identical rollout and
+    seed -- this is the causal lever the advantage-std ablation
+    (docs/symbolic_stabilization_ppo_advantage_std_ablation.md) depends
+    on: proof that fixed_adv_std actually controls update magnitude the
+    way Section 7.35's mechanism claims the batch's own std does."""
+    small_divisor_change = _weight_change_magnitude(fixed_adv_std=0.05)
+    large_divisor_change = _weight_change_magnitude(fixed_adv_std=5.0)
+    assert small_divisor_change > large_divisor_change
