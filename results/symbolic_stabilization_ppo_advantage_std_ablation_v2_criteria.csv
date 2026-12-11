@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,stat,p_value,holm_adjusted_p,cohens_d,bootstrap_diff_lo,bootstrap_diff_hi,significant
+ablation_N1_own_effect,0.008734,0.006896,2.368722,0.021201,0.042402,0.622055,0.000322,0.003329,True
+ablation_N3_own_effect,0.055567,0.046388,1.830885,0.072256,0.072256,0.480814,-0.000499,0.018882,False
+ablation_interference_N3_vs_N1,0.055567,0.008734,13.610894,0.0,0.0,3.574393,0.040619,0.053738,True
