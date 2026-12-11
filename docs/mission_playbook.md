@@ -154,18 +154,7 @@ Nothing is currently queued at this tier.
 
 ### Tier 2 -- moderate novelty, clear next step, builds directly on a validated result
 
-14. **A better-designed causal ablation of PPO's advantage-normalization
-    mechanism.** Two experiments (Sections 7.38-7.39) found that pinning
-    both N=1 and N=3 to a single fixed normalization divisor confounds
-    the intervention itself (degrades both conditions' own-effect
-    sensitivity) rather than cleanly testing the hypothesis. A cleaner
-    design -- matching N=3's own per-timestep raw-advantage scale
-    rather than substituting one global constant, or a per-seed
-    matched-std swap -- is flagged but not yet designed or
-    pre-registered. Builds directly on already-validated infrastructure
-    (`PPOAgent`'s `fixed_adv_std` parameter, the existing wrapper and
-    harness), so this is a design problem, not a new infrastructure
-    problem.
+(none currently open -- item 14 closed, see Closed below)
 
 ### Tier 3 -- bigger investment; new infrastructure or validation needed before the real question is even testable
 
@@ -271,16 +260,30 @@ Nothing is currently queued at this tier.
 
 ### Closed (for reference -- do not re-open without a specific new reason)
 
-- **First attempt at a causal (not just observational) confirmation of
-  Section 7.35's advantage-normalization mechanism** (Sections 7.38-7.39,
-  `docs/symbolic_stabilization_ppo_advantage_std_ablation.md` and its
-  repeat) -- closed as a design-level finding, not a resolved causal
-  question. At 30 seeds, one manipulation check narrowly missed
-  correction; the standard power fix (rerun fresh at 2x seeds) showed
-  this was not a power problem -- both own-effect sizes shrank rather
-  than sharpened. Pinning both conditions to one fixed normalization
-  divisor confounds the intervention itself. See Tier 2 item 14 above
-  for the flagged next design.
+- **Four-experiment attempt at a causal (not just observational)
+  confirmation of Section 7.35's advantage-normalization mechanism**
+  (Sections 7.38-7.41: `docs/symbolic_stabilization_ppo_advantage_std_ablation.md`,
+  its repeat, the narrower intervention-phase-only `..._v2.md`, and its
+  repeat) -- closed as a design-method finding, not a resolved causal
+  question. Attempt 1 (30 seeds, whole-run pinning): one manipulation
+  check narrowly missed correction. Attempt 2 (60 seeds, same design):
+  revealed this was not a power problem -- both own-effect sizes shrank
+  rather than sharpened, diagnosing whole-run pinning itself as a
+  confound. Attempt 3 (30 seeds, intervention-phase-only pinning):
+  restored N=1's sensitivity, leaving N=3 narrowly short in what looked
+  like a genuine power case (effect size steady, not shrinking).
+  Attempt 4 (60 seeds, same narrower design): the power-case reading
+  did not hold -- N=3's effect size shrank again (d=0.481->0.347), the
+  same signature that identified attempt 2's design as confounded. Two
+  different pinning windows (whole-run, intervention-phase-only) have
+  now both failed via this signature. Per the pre-registered reading
+  rule, no further seed-count escalation of fixed-divisor substitution
+  is attempted. The mechanism remains identified observationally
+  (Section 7.35), not causally confirmed. **If this line is picked up
+  again, it needs a fundamentally different method** -- a paired/
+  within-seed design, or dynamically matching N=3's own raw-advantage
+  trajectory rather than substituting a static constant -- not another
+  variant of fixed-divisor pinning.
 
 - **Process audit finding: `holm_bonferroni` consolidated to one
   canonical implementation.** Not a Future Research item -- found via
