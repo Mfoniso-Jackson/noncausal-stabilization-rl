@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,holm_adjusted_p,cohens_d,significant
+N1_own_effect,1.110957,0.242305,15.780307,0.0,0.0,4.144112,True
+N2_own_effect,0.518695,0.25503,4.456189,3.9e-05,3.9e-05,1.170252,True
+interference_N2_vs_N1,0.518695,1.110957,-9.545957,0.0,0.0,-2.506891,True

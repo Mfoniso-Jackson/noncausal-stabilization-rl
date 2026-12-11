@@ -211,16 +211,21 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    play any further role -- lower priority, since the headline
    mechanism is now identified.
 
-10. **A third, structurally distinct environment** (continuous control,
+10. ~~**A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
     cross-environment replication's generality beyond the two
-    gridworld-style environments used so far. **Reward-topology half
-    done**, see Closed below: `env/multi_step_causal_env.py` (two
-    temporally-separated, partial-credit causal checkpoints per episode)
-    replicates both own-effect and standard-direction interference
-    cleanly -- the PPO growth anomaly does not generalize to this
-    environment. The continuous-control half remains open, with its own
-    separate pre-registration and new agent infrastructure.
+    gridworld-style environments used so far.~~ **Done, see Closed
+    below.** Both halves complete: the reward-topology half
+    (`env/multi_step_causal_env.py`, two temporally-separated,
+    partial-credit causal checkpoints per episode) and the
+    continuous-control half (`env/continuous_control_cue_env.py` + new
+    `agents/continuous_policy_agent.py`, a fully continuous state/
+    action/reward representation with a new Gaussian-policy agent
+    family) both replicate own-effect and standard-direction
+    (shrinking) interference cleanly. The PPO growth anomaly does not
+    generalize to either -- it is unique to that one algorithm/
+    hyperparameter combination across every environment and agent
+    architecture this research program has tested it against.
 11. ~~**A systematic PPO hyperparameter sweep** (learning rate, clip
     range, GAE lambda, entropy coefficient) (Section 13.2 item 5),
     beyond the single default configuration and one capacity axis
@@ -443,5 +448,26 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   replicates at N=1 and N=2, and interference *shrinks* N2 vs. N1 in
   the standard direction -- the PPO growth anomaly (item 9) does not
   generalize to this environment, confirming it is specific to that
-  algorithm/hyperparameter combination. The continuous-control half of
-  item 10 is a separate build with its own agent infrastructure.
+  algorithm/hyperparameter combination.
+- Third environment, continuous-control half, item 10
+  (`env/continuous_control_cue_env.py`,
+  `agents/continuous_policy_agent.py`,
+  `docs/symbolic_stabilization_continuous_control_topology.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.37) -- continuous
+  hidden state, continuous Gaussian-noisy cue observations, continuous
+  action in [-1,1], dense squared-error reward; one-step episodes
+  (there is no multi-step credit-assignment problem left once both
+  state and action are continuous). Required new agent infrastructure
+  (`ContinuousPolicyAgent`: batched REINFORCE-with-baseline, Gaussian
+  policy with an externally-annealed fixed std rather than a learned
+  one -- a learned std was found by direct experimentation to collapse
+  before the mean converged, causing the naive baseline to drift
+  toward the action boundary; fixed by mirroring this project's own
+  epsilon-schedule and rollout-block conventions). Persistence metric:
+  action sensitivity (continuous analog of `proxy_dependence`). **All
+  three tests significant** (p<0.0001 except N2_own_effect
+  p=3.9e-05; d=4.144, 1.170, -2.507): own-effect replicates at N=1 and
+  N=2, interference shrinks in the standard direction. **Item 10 is
+  now fully closed**, in both the reward-topology and continuous-
+  control halves -- the PPO growth anomaly remains unique to that one
+  algorithm/hyperparameter combination.
