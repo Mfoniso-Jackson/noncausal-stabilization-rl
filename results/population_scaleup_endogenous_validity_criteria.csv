@@ -1,0 +1,4 @@
+test,group_a_mean,group_b_mean,t_stat,p_value,cohens_d,significant
+P4_interacting_vs_control,0.037524,0.037567,-0.2463,0.807247,-0.0931,False
+P4a_interacting_vs_floor,0.037524,0.007601,153.4555,0.0,57.9996,True
+P4b_control_vs_floor,0.037567,0.007601,184.2999,0.0,69.6572,True

@@ -243,7 +243,17 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
     scopes this properly: it is "a separate, much larger research
     program," not a natural next increment. Treat any further
     population-scale work as a deliberate decision to open that
-    program, not a quick follow-up.
+    program, not a quick follow-up. **Opened deliberately (user
+    decision).** First move, P4 (`docs/symbolic_stabilization_population_scaleup_endogenous_validity.md`):
+    a 5x population-size scale-up of P1 (20->100 agents/run), one
+    variable changed, everything else held identical. Result: clean
+    scale-invariance -- primary test non-significant (p=0.807,
+    d=-0.093, the predicted/supported outcome), manipulation checks
+    still large and significant, and the equilibrium-validity mean
+    (0.3401) nearly identical to P1's own (0.3400) at 1/5 the
+    population size. The billions-of-agents question, and population
+    sizes beyond 100, remain untested -- this is one validated step,
+    not the program's conclusion.
 
 ### Tier 4 -- process/rigor, not an experiment
 
