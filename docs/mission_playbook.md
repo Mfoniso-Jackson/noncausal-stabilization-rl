@@ -247,11 +247,21 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 
 ### Tier 4 -- process/rigor, not an experiment
 
-13. **External, out-of-repository timestamping of pre-registrations**
-    (Section 13.2 item 6), as a stronger reproducibility guarantee than
-    reliance on git commit history alone.
+(none currently open)
 
 ### Closed (for reference -- do not re-open without a specific new reason)
+
+- External, out-of-repository timestamping of pre-registrations
+  (Section 13.2 item 6; `docs/preregistration_timestamping.md`,
+  `scripts/timestamp_preregistration.py`) -- GitHub issue-comment
+  `created_at` (server-set, not retroactively editable) rather than
+  OpenTimestamps/Bitcoin anchoring, since the OTS calendar-server hosts
+  are not on this environment's network allowlist. Backfilled for all
+  49 existing pre-registration docs (issue #1 on the public repo, one
+  comment per doc, logged in `docs/preregistration_timestamp_log.csv`).
+  Run the script on any new pre-registration doc going forward; true
+  cryptographic anchoring remains a flagged upgrade path if the OTS
+  hosts are ever allowlisted.
 
 - Joint capacity x representation x intervention sweep
   (`docs/research_report.md` Section 13.2 item 3; Section 7.10) --
