@@ -154,8 +154,18 @@ Nothing is currently queued at this tier.
 
 ### Tier 2 -- moderate novelty, clear next step, builds directly on a validated result
 
-(Tier 2 is currently empty -- its last item, the population pilots'
-equilibrium-validity follow-up, closed as P3; see Closed below.)
+14. **A better-designed causal ablation of PPO's advantage-normalization
+    mechanism.** Two experiments (Sections 7.38-7.39) found that pinning
+    both N=1 and N=3 to a single fixed normalization divisor confounds
+    the intervention itself (degrades both conditions' own-effect
+    sensitivity) rather than cleanly testing the hypothesis. A cleaner
+    design -- matching N=3's own per-timestep raw-advantage scale
+    rather than substituting one global constant, or a per-seed
+    matched-std swap -- is flagged but not yet designed or
+    pre-registered. Builds directly on already-validated infrastructure
+    (`PPOAgent`'s `fixed_adv_std` parameter, the existing wrapper and
+    harness), so this is a design problem, not a new infrastructure
+    problem.
 
 ### Tier 3 -- bigger investment; new infrastructure or validation needed before the real question is even testable
 
@@ -260,6 +270,17 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
 (none currently open)
 
 ### Closed (for reference -- do not re-open without a specific new reason)
+
+- **First attempt at a causal (not just observational) confirmation of
+  Section 7.35's advantage-normalization mechanism** (Sections 7.38-7.39,
+  `docs/symbolic_stabilization_ppo_advantage_std_ablation.md` and its
+  repeat) -- closed as a design-level finding, not a resolved causal
+  question. At 30 seeds, one manipulation check narrowly missed
+  correction; the standard power fix (rerun fresh at 2x seeds) showed
+  this was not a power problem -- both own-effect sizes shrank rather
+  than sharpened. Pinning both conditions to one fixed normalization
+  divisor confounds the intervention itself. See Tier 2 item 14 above
+  for the flagged next design.
 
 - **Process audit finding: `holm_bonferroni` consolidated to one
   canonical implementation.** Not a Future Research item -- found via
