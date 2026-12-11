@@ -194,12 +194,22 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
    30 (holm p=0.0098) but in the *opposite* direction (N=1 grows more
    than N=3). Three consecutive probes (input weight, hidden
    activation, actor-head weight) now rule out "some component's
-   magnitude grows bigger at higher N" as the explanation. The
-   "why" question -- what makes this one PPO configuration show
-   genuine facilitation where every other tested architecture and
-   hyperparameter shows genuine interference -- remains open, now
-   pointing toward directional/alignment effects, the critic head, or
-   advantage-normalization dynamics, not yet pre-registered.
+   magnitude grows bigger at higher N" as the explanation. **A final
+   locus test found the mechanism:** the critic shows no difference
+   between N=1 and N=3 at any checkpoint (holm p=1.0 throughout), but
+   PPO's raw, pre-normalization advantage-batch standard deviation is
+   significantly *smaller* at N=3 at every checkpoint (holm p<0.0001,
+   d=-2.5 to -4.8) -- since PPO divides advantages by this quantity
+   before applying them as the update weight, a smaller raw std
+   mechanically amplifies the same underlying signal into a bigger
+   update at higher N. **The "why" question is resolved: this is
+   PPO's own advantage-normalization step, absent from every other
+   architecture tested in this report, not anything learned in the
+   weights or the critic.** What remains open: why the raw advantage
+   std is smaller at higher N in the first place, and whether the
+   clipped-surrogate ratio or entropy bonus (neither instrumented)
+   play any further role -- lower priority, since the headline
+   mechanism is now identified.
 
 10. **A third, structurally distinct environment** (continuous control,
     or a different reward topology) (Section 13.2 item 2), to test
@@ -395,6 +405,21 @@ equilibrium-validity follow-up, closed as P3; see Closed below.)
   causal-row norm grows more than N=3's, not less. Three consecutive
   probes (input weight, hidden activation, actor-head weight) now
   rule out any single component's magnitude as the explanation for a
-  6.3x aggregate difference. **Item 9's "why" question remains open,
-  now pointing toward directional/alignment effects, the critic head,
-  or advantage-normalization dynamics, not yet pre-registered.**
+  6.3x aggregate difference.
+- PPO critic head vs. advantage-normalization locus test, item 9/Future
+  Research item 3
+  (`docs/symbolic_stabilization_ppo_gae_lambda_critic_and_advantage_trajectory.md`,
+  `docs/symbolic_stabilization_report.md` Section 7.35) -- the last
+  two candidate loci flagged by Section 7.34, each its own
+  Holm-corrected family. **Found the mechanism:** the critic-probe
+  family is non-significant at every checkpoint (d=-0.004, 0.114,
+  -0.205); the advantage-std family is significant at every
+  checkpoint (holm p<0.0001; d=-2.5 to -4.8), with N=3's raw
+  advantage-batch std smaller than N=1's throughout. Since PPO divides
+  advantages by this std before applying them as the update weight, a
+  smaller raw std at higher N mechanically produces a bigger
+  normalized update for the same signal. **Item 9's "why" question is
+  now resolved: PPO's own advantage-normalization step is the
+  mechanism**, not the critic or any weight's magnitude. Lower-priority
+  remainder: why the raw std is smaller at higher N, and whether the
+  clipped-surrogate ratio or entropy bonus play any further role.

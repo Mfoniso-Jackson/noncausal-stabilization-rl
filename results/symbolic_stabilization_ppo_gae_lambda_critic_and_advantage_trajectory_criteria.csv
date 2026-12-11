@@ -1,0 +1,7 @@
+family,block,n1_value,n3_value,t_stat,p_value,holm_adjusted_p,cohens_d,has_effect
+critic_probe,5,0.808214,0.80732,-0.016602,0.986811,1.0,-0.00436,False
+critic_probe,15,0.56776,0.607287,0.435826,0.66458,1.0,0.114454,False
+critic_probe,30,0.375568,0.318421,-0.780198,0.438447,1.0,-0.20489,False
+advantage_std,5,0.238482,0.185078,-17.076871,0.0,0.0,-4.484602,True
+advantage_std,15,0.228632,0.186832,-18.410421,0.0,0.0,-4.834808,True
+advantage_std,30,0.226709,0.203877,-9.630969,0.0,0.0,-2.529213,True
