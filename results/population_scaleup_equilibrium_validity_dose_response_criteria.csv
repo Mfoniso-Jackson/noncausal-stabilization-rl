@@ -1,0 +1,4 @@
+pair,mean_a,mean_b,t_stat,p_value,cohens_d,holm_p,declines,survives_correction
+none_vs_padded,0.341173,0.290977,34.834641,0.0,13.166222,0.0,True,True
+padded_vs_half,0.290977,0.230696,42.857763,0.0,16.198668,0.0,True,True
+half_vs_real,0.230696,0.163149,53.335026,0.0,20.158685,0.0,True,True

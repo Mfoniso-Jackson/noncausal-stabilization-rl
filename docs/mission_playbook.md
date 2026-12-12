@@ -250,9 +250,19 @@ Nothing is currently queued at this tier.
     d=-0.093, the predicted/supported outcome), manipulation checks
     still large and significant, and the equilibrium-validity mean
     (0.3401) nearly identical to P1's own (0.3400) at 1/5 the
-    population size. The billions-of-agents question, and population
-    sizes beyond 100, remain untested -- this is one validated step,
-    not the program's conclusion.
+    population size. **Second move, P5** (`docs/symbolic_stabilization_population_scaleup_equilibrium_validity_dose_response.md`):
+    P4 only scale-tested the companion report's single-cue mechanism;
+    P5 applies the identical one-variable-changed logic to this
+    report's own equilibrium-validity dose-response (P3) instead.
+    Result: replicates cleanly at 5x scale, all three consecutive
+    pairs significant (Cohen's d 13.2-20.2, larger than P3's own
+    5.1-12.9 -- tighter statistics from averaging over more agents per
+    run, not a changed effect), replication check within 0.0012 of
+    P3's published means on every condition. Both of this project's
+    population-level findings now have an independent scale-invariance
+    check. The billions-of-agents question, and population sizes
+    beyond 100, remain untested -- these are two validated steps, not
+    the program's conclusion.
 
 ### Tier 4 -- process/rigor, not an experiment
 
