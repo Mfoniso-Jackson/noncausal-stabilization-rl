@@ -262,7 +262,25 @@ Nothing is currently queued at this tier.
     population-level findings now have an independent scale-invariance
     check. The billions-of-agents question, and population sizes
     beyond 100, remain untested -- these are two validated steps, not
-    the program's conclusion.
+    the program's conclusion. See item 15 below for a scoped path
+    toward the billions-scale question itself.
+
+15. **Vectorized population simulation (scoping only).** The current
+    population scripts train agents one at a time in a plain Python
+    loop; calibrated directly from P4/P5's own measured runtimes
+    (0.22-0.27ms/agent-episode), literal brute-force simulation cannot
+    reach anywhere near billions of agents at any practical increment
+    (~21-25 *years* for one billion-agent run). `docs/symbolic_stabilization_vectorized_population_simulation_scoping.md`
+    scopes a batched torch rewrite (of `agents/dqn_agent.py` and the
+    `CueValidityEnv`/`MultiSymbolCueValidityEnv` pair) that could make
+    10,000-100,000+ agents tractable, with a non-negotiable validation
+    gate (must reproduce P1's published 20-agent result before being
+    trusted for anything new) and an explicitly stated remaining gap
+    to literal billions. **Scoped, not started -- no code written, no
+    data collected.** Complements rather than replaces a possible
+    mean-field/convergence argument built from P1-P5's own already-flat
+    equilibrium means, which the scoping doc also names as an
+    independent, cheaper option.
 
 ### Tier 4 -- process/rigor, not an experiment
 
