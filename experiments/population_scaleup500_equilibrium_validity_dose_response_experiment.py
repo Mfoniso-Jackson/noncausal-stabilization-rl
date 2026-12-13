@@ -28,6 +28,7 @@ from analysis.stats import cohens_d, compare_groups
 
 import experiments.population_endogenous_validity_scaleup500_experiment as n1
 import experiments.population_multisymbol_endogenous_validity_scaleup500_experiment as n2
+import experiments.population_scaleup_endogenous_validity_experiment as p5_n1
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_DIR = os.path.join(ROOT, "results")
@@ -227,7 +228,7 @@ def run():
         var_100 = variance(p5_finals[condition])
         n_500 = len(condition_finals[condition])
         n_100 = len(p5_finals[condition])
-        predicted_ratio = n_100 / float(n1.POPULATION_SIZE)  # 100/500 = 0.2
+        predicted_ratio = p5_n1.POPULATION_SIZE / float(n1.POPULATION_SIZE)  # 100/500 = 0.2
         f_stat, p_value = variance_ratio_f_test(var_500, n_500, var_100, n_100, predicted_ratio)
         variance_results.append({
             "condition": condition, "var_100": round(var_100, 8), "var_500": round(var_500, 8),

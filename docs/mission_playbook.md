@@ -260,10 +260,27 @@ Nothing is currently queued at this tier.
     run, not a changed effect), replication check within 0.0012 of
     P3's published means on every condition. Both of this project's
     population-level findings now have an independent scale-invariance
-    check. The billions-of-agents question, and population sizes
-    beyond 100, remain untested -- these are two validated steps, not
-    the program's conclusion. See item 15 below for a scoped path
-    toward the billions-scale question itself.
+    check. **Third move, P6** (`docs/symbolic_stabilization_population_scaleup500_equilibrium_validity_dose_response.md`):
+    a further 5x scale-up of P5 (100->500 agents/run) of P3's design,
+    plus a new pre-registered F-test comparing P6's own variance at
+    N=500 against P5's published variance at N=100, against the 1/N-
+    scaling null -- the third data point needed to actually test, not
+    just eyeball, the mean-field/convergence argument item 15 names.
+    Primary dose-response replicates a third time (Cohen's d 43.5-52.8,
+    larger still than P5's 13.2-20.2; means within 0.0025 of P3's). The
+    variance-scaling test is consistent with 1/N scaling -- no
+    condition rejects after Holm correction -- giving three population
+    sizes (20, 100, 500) now consistent with convergence toward an
+    infinite-population limit: real evidence for, not proof of, the
+    mean-field argument. (Caught and fixed a bug in the first pass at
+    this analysis before folding it in: the predicted-ratio formula
+    used the sample run count, 15, instead of P5's actual population
+    size, 100, which had inverted the verdict to "not consistent" --
+    fixed in the script and reanalyzed from already-collected data,
+    no re-run needed.) The billions-of-agents question, and population
+    sizes beyond 500, remain untested -- these are three validated
+    steps, not the program's conclusion. See item 15 below for a scoped
+    path toward the billions-scale question itself.
 
 15. **Vectorized population simulation (scoping only).** The current
     population scripts train agents one at a time in a plain Python

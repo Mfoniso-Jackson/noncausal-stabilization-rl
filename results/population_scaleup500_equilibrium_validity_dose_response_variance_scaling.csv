@@ -1,0 +1,5 @@
+condition,var_100,var_500,observed_ratio,predicted_ratio,f_stat,p_value,holm_p,rejects_1_over_n_scaling
+none,2.173e-05,2e-06,0.092157,0.2,0.460786,0.159425,0.6377,False
+padded,9.42e-06,1.05e-06,0.111937,0.2,0.559683,0.289423,0.868269,False
+half,2.026e-05,2.9e-06,0.143255,0.2,0.716275,0.540636,0.868269,False
+real,3.8e-06,4.8e-07,0.12553,0.2,0.62765,0.394093,0.868269,False
