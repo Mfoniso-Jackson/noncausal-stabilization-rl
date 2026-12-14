@@ -312,10 +312,33 @@ Nothing is currently queued at this tier.
     usual pre-register-before-data-collection discipline -- the
     quantitative threshold was fixed in code before `run()` was called,
     but not externalized first; see that document's own opening section
-    for the full disclosure. Still open: the multi-symbol population
-    modules (P2/P3/P5/P6) have no batched counterpart yet, and no new
-    population size beyond 20 has been tested with the batched
-    implementation. Complements rather than replaces a possible
+    for the full disclosure. **The payoff was then demonstrated: N=10,000**
+    (`docs/symbolic_stabilization_population_vectorized_scaleup10000.md`,
+    pre-registered properly this time, before any data collection).
+    15 fresh runs at population size 10,000 -- 100x beyond P4's own
+    published scale, two things nothing in this project's history
+    could previously test at once: feasibility (239.83s/run, ~47x
+    faster than the sequential implementation's extrapolated ~3.1
+    hours at this scale, though sub-linear rather than flat scaling --
+    replay-buffer memory traffic grows with population size) and the
+    mean-field argument's next real data point. Both pre-registered
+    readings came back decisively consistent: mean 0.340323 vs. P1's
+    0.340249/P4's 0.340121 (0.02%/0.06% relative error), and a formal
+    variance-scaling F-test against P4's own N=100 variance is not
+    close to rejecting 1/N scaling (observed ratio 0.0116 vs. predicted
+    0.01, p=0.786) -- the SD itself collapsed to 0.0005, roughly 1/9th
+    of P4's own 0.0046. Four points (N=20 sequential, N=100 sequential,
+    N=20 batched, N=10,000 batched) now support convergence toward an
+    infinite-population limit, two orders of magnitude past anything
+    brute-force simulation reached in this project's history. Caught
+    and fixed one latent bug via smoke-testing before this run (a
+    variance-scaling predicted-ratio constant computed once at module
+    load rather than from the population size actually in effect --
+    the same class of bug as P6's own disclosed one, this time caught
+    before, not after, folding results in). Still open: the
+    multi-symbol population modules (P2/P3/P5/P6) have no batched
+    counterpart yet, and N=100,000+ (this implementation's own stated
+    ceiling) remains untested. Complements rather than replaces a possible
     mean-field/convergence argument built from P1-P5's own already-flat
     equilibrium means, which the scoping doc also names as an
     independent, cheaper option.
