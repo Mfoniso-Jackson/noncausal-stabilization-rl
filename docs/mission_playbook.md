@@ -293,8 +293,29 @@ Nothing is currently queued at this tier.
     10,000-100,000+ agents tractable, with a non-negotiable validation
     gate (must reproduce P1's published 20-agent result before being
     trusted for anything new) and an explicitly stated remaining gap
-    to literal billions. **Scoped, not started -- no code written, no
-    data collected.** Complements rather than replaces a possible
+    to literal billions. **Build started: the validation gate passed.**
+    Built `agents/dqn_agent_batched.py::BatchedDQNAgent` and
+    `env/cue_validity_env_batched.py::BatchedCueValidityEnv`, then ran
+    the non-negotiable validation
+    (`docs/symbolic_stabilization_population_vectorized_validation.md`):
+    15 fresh runs at population size 20, matching P1 exactly. Result:
+    mean final validity 0.340112 vs. P1's published 0.340 (relative
+    error 0.03%) -- decisively within the pre-registered 10% tolerance,
+    with SD a plausible 1.4x P1's own (descriptive only, not part of
+    the pass/fail criterion; consistent with the one acknowledged,
+    deliberate numerical difference from the sequential implementation
+    that the agent's own docstring documents). Also notably faster even
+    at this tiny population size: 3.4s/run vs. the sequential
+    implementation's 13.2s/run on this container's CPU. **Disclosed
+    process note:** the validation script was written and run before
+    its own design document was committed, breaking this project's
+    usual pre-register-before-data-collection discipline -- the
+    quantitative threshold was fixed in code before `run()` was called,
+    but not externalized first; see that document's own opening section
+    for the full disclosure. Still open: the multi-symbol population
+    modules (P2/P3/P5/P6) have no batched counterpart yet, and no new
+    population size beyond 20 has been tested with the batched
+    implementation. Complements rather than replaces a possible
     mean-field/convergence argument built from P1-P5's own already-flat
     equilibrium means, which the scoping doc also names as an
     independent, cheaper option.
