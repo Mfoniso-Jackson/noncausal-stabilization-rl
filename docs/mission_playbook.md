@@ -379,9 +379,34 @@ Nothing is currently queued at this tier.
     almost exactly on the single-symbol validation's own 1.4056 --
     independent confirmation that the one acknowledged
     batched-vs-sequential numerical difference has a small, consistent
-    effect, not noise. The multi-symbol lineage is now validated at
-    N=20, same as the single-symbol lineage; no multi-symbol run at a
-    larger population size has been attempted yet.
+    effect, not noise. **The multi-symbol payoff was then demonstrated
+    at N=10,000 too**
+    (`docs/symbolic_stabilization_population_multisymbol_vectorized_scaleup10000.md`,
+    pre-registered before data collection, mirroring the single-symbol
+    N=10,000 scale-up exactly). 15 fresh runs, both pre-registered
+    readings decisively consistent: mean 0.162881 vs. P2's N=20 mean
+    0.162097 (0.48% relative error) and P5's N=100 mean 0.163149
+    (0.16% relative error), and a variance-scaling F-test against
+    P5's own N=100 variance landed almost exactly on the 1/N-predicted
+    ratio (observed 0.010005 vs. predicted 0.010000, p=0.999) -- the
+    tightest confirmation of 1/N scaling anywhere in this project's
+    history. Both lineages (single-symbol and multi-symbol) are now
+    validated at N=20 and demonstrated at N=10,000, giving independent
+    support for the mean-field argument from two different
+    environments and mechanisms. (Process note: the first attempt at
+    this run auto-backgrounded and was stopped at the default 30-minute
+    limit after 11 of 15 runs; resumed cleanly from the checkpoint with
+    no lost work or re-run, exactly as this project's checkpointing
+    discipline is meant to guarantee. A stop-hook prompt asked to
+    commit the partial checkpoint mid-run; this was declined, following
+    this project's own standing rule never to commit a checkpoint CSV
+    while its background run is still in progress, and the complete
+    15-run result was committed only after the resumed run finished.)
+    No multi-symbol population size beyond 10,000 has been tested, and
+    N=100,000+ remains the same measured memory ceiling as the
+    single-symbol lineage (the multi-symbol environment's slightly
+    larger per-agent state makes its own ceiling marginally lower, not
+    higher).
 
 ### Tier 4 -- process/rigor, not an experiment
 
