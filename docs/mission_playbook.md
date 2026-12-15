@@ -341,7 +341,30 @@ Nothing is currently queued at this tier.
     ceiling) remains untested. Complements rather than replaces a possible
     mean-field/convergence argument built from P1-P5's own already-flat
     equilibrium means, which the scoping doc also names as an
-    independent, cheaper option.
+    independent, cheaper option. **N=100,000 checked and found
+    infeasible on this container, by calculation rather than by
+    attempting and risking a crash:** the replay buffers alone
+    (`replay_state`/`replay_next_state`/`replay_action`/`replay_reward`/
+    `replay_done`, `replay_size=8000`, `state_size=6`) scale at
+    ~0.512MB/agent, so N=100,000 would need ~51.2GB against this
+    container's ~15-16GB available (confirmed via `free -h`). This
+    narrows the scoping document's originally speculative
+    "10,000-100,000+" ceiling to a concrete, measured one: roughly
+    N~20,000-23,000 agents is the safe limit with the current
+    `replay_size=8000` design on this container, not a number anywhere
+    near 100,000. A smaller `replay_size` could push this further but
+    would need its own fresh validation against P1, since it changes a
+    hyperparameter the N=20/N=10,000 validation runs held fixed. Next
+    candidate: a batched counterpart for the multi-symbol population
+    modules (P2/P3/P5/P6), which is new territory, not blocked by this
+    specific memory ceiling at the scales validated so far, since
+    `BatchedDQNAgent`'s `state_size`/`action_size` are already generic
+    (confirmed by reading `MultiSymbolLinearAgentWrapper` in
+    `experiments/symbolic_stabilization_identity_experiment.py`, which
+    passes `env.feature_dim`/`env.action_count` straight through to
+    `DQNAgent` with no single-cue-specific assumption) -- only a
+    `BatchedMultiSymbolCueValidityEnv` counterpart to
+    `BatchedCueValidityEnv` is missing.
 
 ### Tier 4 -- process/rigor, not an experiment
 
