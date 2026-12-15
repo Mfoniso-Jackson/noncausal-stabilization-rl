@@ -364,7 +364,24 @@ Nothing is currently queued at this tier.
     passes `env.feature_dim`/`env.action_count` straight through to
     `DQNAgent` with no single-cue-specific assumption) -- only a
     `BatchedMultiSymbolCueValidityEnv` counterpart to
-    `BatchedCueValidityEnv` is missing.
+    `BatchedCueValidityEnv` is missing. **Built and validated against
+    P2:** `env/multi_symbol_cue_validity_env_batched.py::BatchedMultiSymbolCueValidityEnv`
+    generalizes `BatchedCueValidityEnv` to N independently-interveneable
+    symbols (10 new unit tests, plus a direct training smoke test
+    confirming positive proxy-dependence on a 2-symbol population
+    before any validation data was collected). The validation run
+    (`docs/symbolic_stabilization_population_multisymbol_vectorized_validation.md`,
+    pre-registered and committed before data collection this time)
+    reproduced P2's own `interacting_n2_real` 20-agent, 2-symbol
+    equilibrium: mean final-acquisition-round validity (target symbol)
+    0.162588 vs. P2's published 0.162097 -- 0.30% relative error,
+    decisively within the 10% tolerance. SD ratio 1.4278, landing
+    almost exactly on the single-symbol validation's own 1.4056 --
+    independent confirmation that the one acknowledged
+    batched-vs-sequential numerical difference has a small, consistent
+    effect, not noise. The multi-symbol lineage is now validated at
+    N=20, same as the single-symbol lineage; no multi-symbol run at a
+    larger population size has been attempted yet.
 
 ### Tier 4 -- process/rigor, not an experiment
 
