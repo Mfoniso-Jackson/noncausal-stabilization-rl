@@ -406,7 +406,43 @@ Nothing is currently queued at this tier.
     N=100,000+ remains the same measured memory ceiling as the
     single-symbol lineage (the multi-symbol environment's slightly
     larger per-agent state makes its own ceiling marginally lower, not
-    higher).
+    higher). **The memory ceiling was then pushed directly, via a new
+    lever, not a bigger container.** A quick multi-seed check first
+    ruled out the obvious lever: reducing `replay_size` shifts the
+    population's own equilibrium to a different, higher attractor
+    (~0.40-0.42 at `replay_size=2000` vs. ~0.35-0.36, matching P1's
+    0.340, at the original 8000) -- a real finding, now excluded as a
+    memory lever anywhere in this project (see
+    `docs/symbolic_stabilization_population_vectorized_replay_dtype_scaleup.md`).
+    Reduced-precision replay storage (`replay_dtype`/`replay_action_dtype`
+    on `BatchedDQNAgent`: float16 for state/reward/done, int8 for
+    action, cast back up to float32/long immediately before any
+    arithmetic in `train_step`) was checked the same way and found not
+    to shift the equilibrium -- pursued instead, pushing the ceiling
+    ~2.2x for both lineages (to ~51,724 and ~45,454 agents). Both
+    lineages were re-validated at N=20 against the new dtype before any
+    scale-up data was collected (single-symbol 0.16%, multi-symbol
+    0.53% relative error, both decisively inside tolerance), then
+    scaled to **N=40,000** for both -- 4x beyond the already-demonstrated
+    N=10,000. Both lineages confirm mean-field convergence on both
+    pre-registered counts: single-symbol mean 0.340316 (SD=0.000253)
+    vs. P1's 0.340249/P4's 0.340121 (0.02%/0.06% relative error),
+    variance F-test p=0.73 against the predicted 100/40,000=0.0025
+    ratio; multi-symbol mean 0.162905 (SD=0.000064) vs. P2's
+    0.162097/P5's 0.163149 (0.50%/0.15% relative error), variance
+    F-test p=0.12 against the same ratio -- both lineages' tightest SD
+    of any population-size point tested yet. (Process note: each run
+    at this scale took considerably longer than extrapolated from
+    N=10,000, needing several resume cycles; checked directly via
+    `free`/`ps` and confirmed compute-bound, not a leak -- RSS matched
+    the expected per-agent memory calculation almost exactly, no swap
+    used, consistent with cache-locality effects as the replay-buffer
+    tensors outgrow the container's cache at this size.) This is now a
+    seventh and eighth population-size point for each lineage. No
+    population size beyond ~40,000-45,000 has been tested, and the
+    original billions-of-agents question remains exactly as open as
+    item 12 and the scoping document's own honest ceiling always
+    stated.
 
 ### Tier 4 -- process/rigor, not an experiment
 
