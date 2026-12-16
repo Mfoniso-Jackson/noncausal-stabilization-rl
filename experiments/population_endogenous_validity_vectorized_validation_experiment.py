@@ -72,6 +72,8 @@ AGENT_REPLAY_SIZE = 8000
 AGENT_BATCH_SIZE = 32
 AGENT_TARGET_UPDATE = 50
 AGENT_TRAIN_FREQUENCY = 4
+AGENT_REPLAY_DTYPE = torch.float32  # overridden by callers pushing the memory ceiling (item 15); see mission playbook item 15
+AGENT_REPLAY_ACTION_DTYPE = torch.long
 
 CHECKPOINT = os.path.join(RESULTS_DIR, "population_endogenous_validity_vectorized_validation_checkpoint.csv")
 TRAJ_CHECKPOINT = os.path.join(RESULTS_DIR, "population_endogenous_validity_vectorized_validation_trajectories.csv")
@@ -133,6 +135,8 @@ def run_interacting(seed_base):
         batch_size=AGENT_BATCH_SIZE,
         target_update=AGENT_TARGET_UPDATE,
         train_frequency=AGENT_TRAIN_FREQUENCY,
+        replay_dtype=AGENT_REPLAY_DTYPE,
+        replay_action_dtype=AGENT_REPLAY_ACTION_DTYPE,
     )
 
     validity_trajectory = []
