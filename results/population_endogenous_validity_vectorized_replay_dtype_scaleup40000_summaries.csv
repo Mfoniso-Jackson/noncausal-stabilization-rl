@@ -1,0 +1,2 @@
+population_size,num_runs,storage,mean_final_validity,sd_final_validity,p1_mean,p4_mean,relative_error_vs_p1,relative_error_vs_p4,mean_consistent_with_mean_field,variance_predicted_ratio,variance_observed_ratio,variance_f_stat,variance_p_value,variance_consistent_with_1_over_n
+40000,15,float16_int8,0.340316,0.000253,0.340249,0.340121,0.000197,0.000573,True,0.0025,0.003013,1.205344,0.731611,True
