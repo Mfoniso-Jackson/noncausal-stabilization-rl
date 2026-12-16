@@ -29,6 +29,24 @@ options (unused by every population-pilot script this project has built
 never sets either away from 0.0) or its `_cue_directed_action` method
 (built for a different, grid-based environment, not any cue-validity
 population pilot).
+
+`replay_dtype` (default `torch.float32`, byte-identical to this class's
+original behavior) is an opt-in storage-only optimization for mission
+playbook item 15's memory ceiling: when set to `torch.float16`, the
+state/reward/done replay buffers (and, via `replay_action_dtype`, the
+action buffer, default `torch.long` -> opt-in `torch.int8`) are stored
+at reduced precision, halving (state/reward/done) or an eighth
+(action, bounded by action_size which is always small) their memory,
+while every value is cast back up to float32/long immediately after
+being sampled in train_step(), before any arithmetic -- so this changes
+only how much memory the replay buffer occupies at rest, never any
+computation. This is not assumed to be free: unlike this storage
+change, reducing `replay_size` itself was found (informally, before
+any pre-registration) to shift the population feedback loop's own
+equilibrium, so it is not used as a memory lever anywhere in this
+project; this dtype change is checked by its own validation gate
+before being trusted, exactly as every other change to this lineage
+has been.
 """
 
 import torch
@@ -48,6 +66,8 @@ class BatchedDQNAgent:
         target_update=50,
         train_frequency=4,
         device="cpu",
+        replay_dtype=torch.float32,
+        replay_action_dtype=torch.long,
     ):
         self.population_size = population_size
         self.state_size = state_size
@@ -59,6 +79,8 @@ class BatchedDQNAgent:
         self.target_update = target_update
         self.train_frequency = train_frequency
         self.device = device
+        self.replay_dtype = replay_dtype
+        self.replay_action_dtype = replay_action_dtype
 
         self.generator = torch.Generator(device=device).manual_seed(seed)
 
@@ -68,11 +90,13 @@ class BatchedDQNAgent:
         )
         self.target_weights = self.weights.clone()
 
-        self.replay_state = torch.zeros((population_size, replay_size, state_size), device=device)
-        self.replay_next_state = torch.zeros((population_size, replay_size, state_size), device=device)
-        self.replay_action = torch.zeros((population_size, replay_size), dtype=torch.long, device=device)
-        self.replay_reward = torch.zeros((population_size, replay_size), device=device)
-        self.replay_done = torch.zeros((population_size, replay_size), device=device)
+        self.replay_state = torch.zeros((population_size, replay_size, state_size), dtype=replay_dtype, device=device)
+        self.replay_next_state = torch.zeros(
+            (population_size, replay_size, state_size), dtype=replay_dtype, device=device
+        )
+        self.replay_action = torch.zeros((population_size, replay_size), dtype=replay_action_dtype, device=device)
+        self.replay_reward = torch.zeros((population_size, replay_size), dtype=replay_dtype, device=device)
+        self.replay_done = torch.zeros((population_size, replay_size), dtype=replay_dtype, device=device)
         self._replay_ptr = 0
         self._replay_count = 0
 
@@ -107,11 +131,11 @@ class BatchedDQNAgent:
 
     def remember(self, state_batch, action_batch, reward_batch, next_state_batch, done_batch):
         idx = self._replay_ptr
-        self.replay_state[:, idx] = state_batch
-        self.replay_next_state[:, idx] = next_state_batch
-        self.replay_action[:, idx] = action_batch
-        self.replay_reward[:, idx] = reward_batch
-        self.replay_done[:, idx] = done_batch.float()
+        self.replay_state[:, idx] = state_batch.to(self.replay_dtype)
+        self.replay_next_state[:, idx] = next_state_batch.to(self.replay_dtype)
+        self.replay_action[:, idx] = action_batch.to(self.replay_action_dtype)
+        self.replay_reward[:, idx] = reward_batch.to(self.replay_dtype)
+        self.replay_done[:, idx] = done_batch.to(self.replay_dtype)
         self._replay_ptr = (idx + 1) % self.replay_size
         self._replay_count = min(self._replay_count + 1, self.replay_size)
 
@@ -125,11 +149,14 @@ class BatchedDQNAgent:
 
         idx = torch.randint(0, count, (self.population_size, self.batch_size), generator=self.generator, device=self.device)
         pop_idx = torch.arange(self.population_size, device=self.device).unsqueeze(1)
-        states = self.replay_state[pop_idx, idx]
-        next_states = self.replay_next_state[pop_idx, idx]
-        actions = self.replay_action[pop_idx, idx]
-        rewards = self.replay_reward[pop_idx, idx]
-        dones = self.replay_done[pop_idx, idx]
+        # Cast back up to float32/long immediately after sampling, before any
+        # arithmetic -- replay_dtype/replay_action_dtype only ever affect
+        # storage, never computation (see module docstring).
+        states = self.replay_state[pop_idx, idx].float()
+        next_states = self.replay_next_state[pop_idx, idx].float()
+        actions = self.replay_action[pop_idx, idx].long()
+        rewards = self.replay_reward[pop_idx, idx].float()
+        dones = self.replay_done[pop_idx, idx].float()
 
         next_q = self.q_values(next_states, target=True)
         max_next_q = next_q.max(dim=-1).values

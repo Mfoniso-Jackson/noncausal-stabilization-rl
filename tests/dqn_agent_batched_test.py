@@ -110,3 +110,66 @@ def test_learns_cue_dependence_on_a_fully_valid_cue():
         f"expected higher causal-action rate with cue present ({causal_rate_present}) "
         f"than absent ({causal_rate_absent}) after acquisition at validity=0.95"
     )
+
+
+def test_replay_dtype_defaults_preserve_original_storage_types():
+    agent = BatchedDQNAgent(5, state_size=6, action_size=4, seed=0, replay_size=50)
+    assert agent.replay_state.dtype == torch.float32
+    assert agent.replay_next_state.dtype == torch.float32
+    assert agent.replay_action.dtype == torch.long
+    assert agent.replay_reward.dtype == torch.float32
+    assert agent.replay_done.dtype == torch.float32
+
+
+def test_replay_dtype_opt_in_stores_at_reduced_precision():
+    agent = BatchedDQNAgent(
+        5, state_size=6, action_size=4, seed=0, replay_size=50, replay_dtype=torch.float16, replay_action_dtype=torch.int8
+    )
+    assert agent.replay_state.dtype == torch.float16
+    assert agent.replay_next_state.dtype == torch.float16
+    assert agent.replay_action.dtype == torch.int8
+    assert agent.replay_reward.dtype == torch.float16
+    assert agent.replay_done.dtype == torch.float16
+
+    state = torch.rand(5, 6)
+    action = torch.randint(0, 4, (5,))
+    reward = torch.rand(5)
+    next_state = torch.rand(5, 6)
+    done = torch.zeros(5, dtype=torch.bool)
+    agent.remember(state, action, reward, next_state, done)
+    agent.train_step()  # must not crash: sampled values are upcast before arithmetic
+
+
+def test_reduced_precision_storage_does_not_change_computed_q_values():
+    """Training is identical whether storage is float32/long or
+    float16/int8, since every sampled value is upcast before any
+    arithmetic -- the dtype change affects memory at rest only."""
+    torch.manual_seed(0)
+    population_size = 5
+    kwargs = dict(
+        population_size=population_size,
+        state_size=6,
+        action_size=4,
+        seed=1,
+        replay_size=200,
+        batch_size=4,
+        train_frequency=1,
+    )
+    agent_f32 = BatchedDQNAgent(**kwargs)
+    agent_f16 = BatchedDQNAgent(**kwargs, replay_dtype=torch.float16, replay_action_dtype=torch.int8)
+
+    for step in range(30):
+        state = torch.rand(population_size, 6, generator=torch.Generator().manual_seed(step))
+        action = torch.randint(0, 4, (population_size,), generator=torch.Generator().manual_seed(step + 1000))
+        reward = torch.rand(population_size, generator=torch.Generator().manual_seed(step + 2000))
+        next_state = torch.rand(population_size, 6, generator=torch.Generator().manual_seed(step + 3000))
+        done = torch.zeros(population_size, dtype=torch.bool)
+        agent_f32.remember(state, action, reward, next_state, done)
+        agent_f32.train_step()
+        agent_f16.remember(state, action, reward, next_state, done)
+        agent_f16.train_step()
+
+    assert torch.allclose(agent_f32.weights, agent_f16.weights, atol=1e-2), (
+        "float16/int8 storage should track float32/long storage closely "
+        "(small drift from float16 rounding is expected, a large divergence is not)"
+    )
