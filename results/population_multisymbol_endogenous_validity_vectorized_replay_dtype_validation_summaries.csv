@@ -1,0 +1,2 @@
+implementation,population_size,num_symbols,num_runs,mean_final_validity,sd_final_validity,p2_published_mean,p2_published_sd,relative_error_vs_p2,validated
+batched_torch_float16_int8_storage,20,2,15,0.162959,0.004471,0.162097,0.003138,0.005316,True
